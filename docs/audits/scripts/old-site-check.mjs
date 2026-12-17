@@ -160,5 +160,44 @@ for (const [label, vp, expect] of [
    await p.close();
 }
 
+// 9. Offers row: a card link focused from the keyboard is fully in view; a mouse click on a half-visible
+//    link still works (scrolling on a mouse focus could move the link away before the click lands)
+for (const [label, vp] of [['desktop', desktop], ['phone', phone]]) {
+   const { p } = await open('index.html', vp);
+   const hidden = [];
+   let seen = 0;
+   for (let i = 0; i < 80 && seen < 6; i++) {
+      await p.keyboard.press('Tab');
+      if (!(await p.evaluate(() => !!document.activeElement.closest('.offer-row')))) continue;
+      await new Promise((r) => setTimeout(r, 500));
+      const res = await p.evaluate(() => {
+         const a = document.activeElement, r = a.getBoundingClientRect(), rr = a.closest('.offer-row').getBoundingClientRect();
+         return { text: a.textContent.trim().slice(0, 24), inside: r.left >= rr.left && r.right <= rr.right && r.top >= rr.top && r.bottom <= rr.bottom };
+      });
+      seen++;
+      if (!res.inside) hidden.push(res.text);
+   }
+   check(`offers on ${label}: all 6 card links fully in view when focused from the keyboard`, seen === 6 && hidden.length === 0, `${seen} seen; hidden: ${hidden.join(', ')}`);
+   await p.close();
+}
+{
+   const { p, errors } = await open('index.html', desktop);
+   const target = await p.evaluate(() => {
+      const row = document.querySelector('.offer-row'), rr = row.getBoundingClientRect();
+      scrollTo({ top: rr.top + scrollY - 200, behavior: 'instant' }); // the page has scroll-behavior: smooth
+      const now = row.getBoundingClientRect();
+      const link = [...row.querySelectorAll('.offer-card-link')].find((l) => { const r = l.getBoundingClientRect(); return r.left < now.right && r.right > now.right; });
+      if (!link) return null;
+      const r = link.getBoundingClientRect();
+      return { text: link.textContent.trim(), x: (r.left + now.right) / 2, y: (r.top + r.bottom) / 2 };
+   });
+   if (target) await p.mouse.click(target.x, target.y);
+   await new Promise((r) => setTimeout(r, 400));
+   const opened = await p.evaluate(() => document.querySelector('.contact-modal').open);
+   check('offers: mouse click on the half-visible link still works', !!target && target.text === 'Ask about this bike' && opened, target ? `${target.text}, dialog open: ${opened}` : 'no half-visible link found');
+   check('offers: no script errors', errors.length === 0, errors.join(' | '));
+   await p.close();
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 await b.close();

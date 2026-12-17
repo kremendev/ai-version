@@ -51,5 +51,9 @@ PASS  bento bikes on phone: phone/offer-whyte-ridgeway-500w.avif  [phone/offer-w
 PASS  bento trails on phone: desktop/trails-sunset-ridge-602w.avif  [desktop/trails-sunset-ridge-602w.avif]
 PASS  bento freeride on phone: desktop/free-ride-jump-602w.avif  [desktop/free-ride-jump-602w.avif]
 PASS  index.html on phone: no failed requests
+PASS  offers on desktop: all 6 card links fully in view when focused from the keyboard  [6 seen; hidden: ]
+PASS  offers on phone: all 6 card links fully in view when focused from the keyboard  [6 seen; hidden: ]
+PASS  offers: mouse click on the half-visible link still works  [Ask about this bike, dialog open: true]
+PASS  offers: no script errors
 
-53 passed, 0 failed
+57 passed, 0 failed

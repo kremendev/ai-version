@@ -1,7 +1,4 @@
-  /index.html: ring (own) cut by DIV.offer-row | <a class="offer-card-link text-link" href="https://www.cannondale.com/en-us/bike
-  /index.html: ring (own) cut by DIV.offer-row | <a class="offer-card-link text-link open-contact" href="#contact">Ask about this
-  /index.html: ring (own) cut by DIV.offer-row | <a class="offer-card-link text-link" href="https://www.trekbikes.com/gb/en_GB/bi
 /index.html: 47 stops checked
 /privacy.html: 10 stops checked
 /trails/green: 9 stops checked
-3 PROBLEMS
+All focus rings drawn and not cut off

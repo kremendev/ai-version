@@ -1,0 +1,7 @@
+desktop: forward to last card link: View on the Trek websi inside true, arrows prev disabled false, next disabled true
+desktop: Shift+Tab back: Ask about this bike:in | Ask about this bike:in | View on the Cube websi:in | View on the Cannondale:in | View on the Cube websi:in
+desktop: back at the first card: scrollLeft 0, prev disabled true, next disabled false
+phone: forward to last card link: View on the Trek websi inside true, arrows prev disabled false, next disabled true
+phone: Shift+Tab back: Ask about this bike:in | Ask about this bike:in | View on the Cube websi:in | View on the Cannondale:in | View on the Cube websi:in
+phone: back at the first card: scrollLeft 0, prev disabled true, next disabled false
+phone tap: View on the Cannondale website -> click reached link: View on the Cannondale website, row scrollLeft after: 0

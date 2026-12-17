@@ -1,5 +1,4 @@
-  /index.html: ring (own) cut by DIV.offer-row | <a class="offer-card-link text-link open-contact" href="#contact">Ask about this
 /index.html: 47 stops checked
 /privacy.html: 10 stops checked
 /trails/green: 9 stops checked
-1 PROBLEMS
+All focus rings drawn and not cut off

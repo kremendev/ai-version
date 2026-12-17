@@ -541,11 +541,11 @@ The scripts are in `docs/audits/scripts/`. They need Node, Chrome and the packag
 
 ## Phase 2 follow-up: the open items on the old site
 
-**Branch checked:** `kremendev/highland-wheelhouse`, branch `ai-streamline`, commit `c473bb6` (not merged: `main` and the live site are unchanged)
+**Branch checked:** `kremendev/highland-wheelhouse`, branch `ai-streamline`, commits `c473bb6` and `8a2c09c` (not merged: `main` and the live site are unchanged)
 **Date of checks:** 17 December 2026
 **How:** the branch isn't deployed (GitHub Pages serves `main`), so it was served locally by `gh-pages-server.mjs`, which serves a folder the way GitHub Pages serves a project site: everything under `/highland-wheelhouse/`, and `404.html` with status 404 for any missing address. Every check ran twice: on the branch as Phase 2 left it (`06d599a`, "baseline") and after this follow-up.
 
-Phase 2 streamlined the code and fixed the content, but left eight items from this report open on the old site. They are done now.
+Phase 2 streamlined the code and fixed the content, but left eight items from this report open on the old site. They are done now, plus a ninth that the checks found on the way (item 9).
 
 | # | Item (report area) | Baseline (`06d599a`) | Fix | Checked by |
 | --- | --- | --- | --- | --- |
@@ -557,36 +557,36 @@ Phase 2 streamlined the code and fixed the content, but left eight items from th
 | 6 | `alert()` on the contact form (5) | "Thank you! We will get back to you soon.", although nothing is sent | The dialog stays open and shows a `role="status"` message: the form isn't connected yet, nothing was sent, plus the email and phone number. Errors still stop it | No alert; message shown; form cleared; message gone when the dialog opens again (`contact-message.png`) |
 | 7 | Brand colours (2) | Orange `#d98326`, cream `#f6f3ef` | The client's `#d48424` and `#f6f3f0` | Computed values in the browser |
 | 8 | The TODO and the unused `--color-black` (11) | `<!-- TODO SOURCE AND MEDIA FOR PICTURES -->` on the bento tiles; `--color-black` used nowhere | Every tile photo is AVIF with a WebP fallback. Phones get the 700 px hire photo (57 KB instead of 156 KB) and the 500 px new-bikes photo (43 KB instead of 79 KB). The servicing tile keeps its desktop photo: its phone crop is portrait and the phone tile is landscape. The trails and free-ride "phone" files are byte-for-byte the desktop ones. `--color-black` removed | `currentSrc` of each tile on desktop and phone |
+| 9 | Focused link hidden in the offers row (found by this follow-up's checks) | Tab onto a link in a card half outside the row: the browser scrolls towards it, then the snapping (`scroll-snap-type: x mandatory`) pulls the row back, so the focused link stays out of sight (138 px on desktop, up to 237 px on a phone) | When a link gets keyboard focus (`:focus-visible`) and its card is cut off at the edge of the row, the card scrolls to the start of the row (`8a2c09c`). Cards already in view don't move, and a mouse click or a tap doesn't scroll, so the link never moves under the pointer | All 6 card links fully in view when focused, on desktop and phone, forwards and with Shift+Tab; the arrows still switch off at each end; a mouse click and a phone tap on a half-visible link still work and don't move the row (`offers-row-keyboard-and-touch.txt`) |
 
 ### Results: baseline and after
 
-| Check | Baseline (`06d599a`) | After (`c473bb6`) |
+| Check | Baseline (`06d599a`) | After (`8a2c09c`) |
 | --- | --- | --- |
-| Follow-up checks (`old-site-check.mjs`, 53 checks) | 18 pass, 35 fail | **53 pass** |
+| Follow-up checks (`old-site-check.mjs`, 57 checks) | 20 pass, 37 fail | **57 pass** (`c473bb6`, before item 9: 55 pass, 2 fail) |
 | Lighthouse accessibility, home (mobile / desktop) | 100 / 100, with `table-fake-caption` and `td-has-header` failing (they carry no weight in the score) | **100 / 100, no failed audits** |
 | Lighthouse best practice / SEO, home and privacy | 100 / 100 | 100 / 100 |
 | pa11y: home / privacy / nested 404 | 31 / 0 / 0 | 31 / 0 / 10 (both explained below) |
 | axe after images load: home, privacy, nested 404 | not run | 0 violations, desktop and phone; no sideways scroll at 320 px |
-| Focus ring on every Tab stop (66: 47 home, 10 privacy, 9 nested 404) | browser default, 1 px | **3 px, drawn on every stop**; cut off only where the whole link is outside the offers row (1 stop on desktop, 3 on a phone; see "Still open") |
+| Focus ring on every Tab stop (66: 47 home, 10 privacy, 9 nested 404) | browser default, 1 px | **3 px, drawn on every stop, cut off on none**, desktop and phone |
 | HTML validity | W3C: 0 errors (Phase 2) | html-validate (`standard` preset): 0 errors on all three pages, baseline and after. The W3C checker began answering automated requests with a Cloudflare bot check during this follow-up, so it was not rerun |
 
 - **pa11y on the home page: the same 31 before and after.** 24 are text on photos, which axe lists as "needs review" because it can't measure contrast against a photo; 6 are the empty gallery links Lightbox reads its list from; 1 is the "Home" link to `#top`, an id the page doesn't have.
 - **pa11y on the nested 404: 0 to 10 is not a regression.** Before the fix the page had no styles, so there was nothing to measure. The 10 are the same 10 the styled 404 page one level deep gets on the baseline: white text on the photo.
 
-**The checks caught two problems in this follow-up's own first try.** The "Every service includes" table with a caption was flagged by pa11y as a layout table with a caption, so it became a list (as area 1 recommended). And the new, thicker ring was cut off by the offers row (3 links on desktop, 6 on a phone), which led to the padding fix in item 3.
+**The checks caught problems in this follow-up's own first tries.** The "Every service includes" table with a caption was flagged by pa11y as a layout table with a caption, so it became a list (as area 1 recommended). And the new, thicker ring was cut off by the offers row (3 links on desktop, 6 on a phone), which led to the padding fix in item 3. Measuring that fix then showed that some focused links weren't in view at all, which became item 9; the first version of that fix moved the row on every Tab, even for cards already in view, so it now only moves a card that is cut off.
 
 ### Still open on the old site
 
-- **A focused link can sit outside the offers row.** Tab onto a link in a card that is half outside the row: the browser scrolls towards it, then the snapping (`scroll-snap-type: x mandatory`) pulls the row back to the first card, so the focused link stays out of sight (138 px on desktop, up to 237 px on a phone; the baseline does exactly the same). Fix: when a link in the row gets focus, scroll its card to the start of the row.
 - **Text on photos** (24 places on the home page, 10 on the 404 page): a solid dark colour under the photo text (area 4).
 - **The 6 empty gallery links and the `#top` link** (area 4).
 - **Other Phase 1 recommendations that the new site meets but the old site doesn't:** the hire price is an `h2` inside the "Plan your hire" card (area 1); contact form errors aren't linked to their fields with `aria-describedby` and `aria-invalid` (the newsletter form's are) (area 4); no `loading="lazy"` or `fetchpriority` (area 3).
 
 ### Evidence files (`docs/audits/old-site-followup/`)
 
-- `checks-baseline.txt`, `checks-after.txt`: the 53 follow-up checks
+- `checks-baseline.txt` (`06d599a`), `checks-c473bb6.txt`, `checks-after.txt` (`8a2c09c`): the 57 follow-up checks
 - `lighthouse/`: baseline and after, home and privacy, mobile and desktop (accessibility, best practice, SEO)
-- `accessibility/`: pa11y (baseline and after), axe and keyboard, focus rings, html-validate, W3C (baseline)
+- `accessibility/`: pa11y (baseline and after), axe and keyboard, focus rings, the offers row with keyboard, mouse and touch, html-validate, W3C (baseline)
 - `screenshots/`: the nested 404 before and after, the price tables before and after, the skip link, a focus ring in the header, the contact message
 
-The scripts are in `docs/audits/scripts/`: `old-site-check.mjs`, `gh-pages-server.mjs`, `offer-focus.mjs`, `offer-geom.mjs`, `lightbox-focus.mjs`, `shots-old.mjs`, and `focus-clip.mjs` (which now takes `--pages=`).
+The scripts are in `docs/audits/scripts/`: `old-site-check.mjs`, `gh-pages-server.mjs`, `offers-extra.mjs`, `offer-focus.mjs`, `offer-geom.mjs`, `lightbox-focus.mjs`, `shots-old.mjs`, and `focus-clip.mjs` (which now takes `--pages=`).

@@ -1,0 +1,59 @@
+PASS  404 at /missing-page: no failed requests
+PASS  404 at /missing-page: styled (h1 in Poppins)  [Poppins, system-ui, sans-serif]
+PASS  404 at /missing-page: all 1 link targets answer 200
+PASS  404 at /trails/green: no failed requests
+PASS  404 at /trails/green: styled (h1 in Poppins)  [Poppins, system-ui, sans-serif]
+PASS  404 at /trails/green: all 1 link targets answer 200
+PASS  404 at /a/b/c/d/: no failed requests
+PASS  404 at /a/b/c/d/: styled (h1 in Poppins)  [Poppins, system-ui, sans-serif]
+PASS  404 at /a/b/c/d/: all 1 link targets answer 200
+PASS  skip link on /index.html: first Tab stop  [Skip to main content]
+PASS  skip link on /index.html: visible when focused
+PASS  skip link on /index.html: next Tab lands inside <main>, same page  [{"path":"/highland-wheelhouse/index.html","inMain":true}]
+PASS  skip link on /privacy.html: first Tab stop  [Skip to main content]
+PASS  skip link on /privacy.html: visible when focused
+PASS  skip link on /privacy.html: next Tab lands inside <main>, same page  [{"path":"/highland-wheelhouse/privacy.html","inMain":true}]
+PASS  skip link on /trails/green: first Tab stop  [Skip to main content]
+PASS  skip link on /trails/green: visible when focused
+PASS  skip link on /trails/green: next Tab lands inside <main>, same page  [{"path":"/highland-wheelhouse/trails/green","inMain":true}]
+PASS  focus ring nav a  [nav a: solid 3px rgb(255, 255, 255)]
+PASS  focus ring .button-main  [.button-main: solid 3px rgb(255, 255, 255)]
+PASS  focus ring .hire-choice-bike button  [.hire-choice-bike button: solid 3px rgb(31, 31, 31)]
+PASS  focus ring footer a  [footer a: solid 3px rgb(255, 255, 255)]
+PASS  hire table: 2 column headers, 3 row headers, caption  [{"cls":"price-table","caption":"Bike hire","col":2,"row":3,"colspan":0}]
+PASS  servicing table: 3 row headers, caption  [{"cls":"price-table","caption":"Servicing","col":0,"row":3,"colspan":0}]
+PASS  includes: a list of 4 points, not a table  [{"tables":0,"items":4}]
+PASS  opening hours table: 2 row headers  [{"cls":"open-times","caption":"","col":0,"row":2,"colspan":0}]
+PASS  hire: starting state pressed = MTB + full day  [true,false,false,false,true]
+PASS  hire: groups labelled "Bike" and "How long"  [group:Bike | group:How long]
+PASS  hire: price region is aria-live="polite"  [polite]
+PASS  hire: road bike + 4 hours -> pressed follows, price £18  [false,true,false,true,false £18]
+PASS  contact: empty form stays open, focus on first error, no message  [{"open":true,"focused":"name","status":""}]
+PASS  contact: valid form shows no alert()
+PASS  contact: message shown in the dialog (role=status)  [This form isn’t connected yet, so nothing was sent. Please email hello@highlandwheelhouse.]
+PASS  contact: message says nothing was sent and gives the email
+PASS  contact: form cleared after the message
+PASS  contact: message cleared when the dialog opens again
+PASS  contact: no script errors
+PASS  token --color-orange = #d48424 (client)  [#d48424]
+PASS  token --color-cream = #f6f3f0 (client)  [#f6f3f0]
+PASS  unused --color-black removed
+PASS  no TODO left in index.html
+PASS  bento hire on desktop: desktop/bike-hire-riders-1400w.avif  [desktop/bike-hire-riders-1400w.avif]
+PASS  bento servicing on desktop: desktop/servicing-cassette-640w.avif  [desktop/servicing-cassette-640w.avif]
+PASS  bento bikes on desktop: desktop/offer-whyte-ridgeway-800w.avif  [desktop/offer-whyte-ridgeway-800w.avif]
+PASS  bento trails on desktop: desktop/trails-sunset-ridge-602w.avif  [desktop/trails-sunset-ridge-602w.avif]
+PASS  bento freeride on desktop: desktop/free-ride-jump-602w.avif  [desktop/free-ride-jump-602w.avif]
+PASS  index.html on desktop: no failed requests
+PASS  bento hire on phone: phone/bike-hire-riders-700w.avif  [phone/bike-hire-riders-700w.avif]
+PASS  bento servicing on phone: desktop/servicing-cassette-640w.avif  [desktop/servicing-cassette-640w.avif]
+PASS  bento bikes on phone: phone/offer-whyte-ridgeway-500w.avif  [phone/offer-whyte-ridgeway-500w.avif]
+PASS  bento trails on phone: desktop/trails-sunset-ridge-602w.avif  [desktop/trails-sunset-ridge-602w.avif]
+PASS  bento freeride on phone: desktop/free-ride-jump-602w.avif  [desktop/free-ride-jump-602w.avif]
+PASS  index.html on phone: no failed requests
+FAIL  offers on desktop: all 6 card links fully in view when focused from the keyboard  [6 seen; hidden: Ask about this bike]
+FAIL  offers on phone: all 6 card links fully in view when focused from the keyboard  [6 seen; hidden: View on the Cannondale w, Ask about this bike, View on the Trek website]
+PASS  offers: mouse click on the half-visible link still works  [Ask about this bike, dialog open: true]
+PASS  offers: no script errors
+
+55 passed, 2 failed

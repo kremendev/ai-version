@@ -1,7 +1,7 @@
 PASS  404 at /missing-page: no failed requests
 PASS  404 at /missing-page: styled (h1 in Poppins)  [Poppins, system-ui, sans-serif]
 PASS  404 at /missing-page: all 1 link targets answer 200
-FAIL  404 at /trails/green: no failed requests  [404 trails/css/main.css, 404 trails/css/pages/not-found.css, 404 trails/css/media.css, 404 trails/assets/images/desktop/logo-white-398w.avif, 404 trails/assets/images/gallery/trail-black-1536w.avif, 404 trails/assets/icons/favicon.svg]
+FAIL  404 at /trails/green: no failed requests  [404 trails/css/main.css, 404 trails/css/pages/not-found.css, 404 trails/css/media.css, 404 trails/assets/images/gallery/trail-black-1536w.avif, 404 trails/assets/images/desktop/logo-white-398w.avif, 404 trails/assets/icons/favicon.svg]
 FAIL  404 at /trails/green: styled (h1 in Poppins)  ["Times New Roman"]
 FAIL  404 at /trails/green: all 1 link targets answer 200  [404 trails/index.html]
 FAIL  404 at /a/b/c/d/: no failed requests  [404 a/b/c/d/css/main.css, 404 a/b/c/d/css/pages/not-found.css, 404 a/b/c/d/css/media.css, 404 a/b/c/d/assets/images/desktop/logo-white-398w.avif, 404 a/b/c/d/assets/images/gallery/trail-black-1536w.avif, 404 a/b/c/d/assets/icons/favicon.svg]
@@ -51,5 +51,9 @@ FAIL  bento bikes on phone: phone/offer-whyte-ridgeway-500w.avif  [desktop/offer
 PASS  bento trails on phone: desktop/trails-sunset-ridge-602w.avif  [desktop/trails-sunset-ridge-602w.avif]
 PASS  bento freeride on phone: desktop/free-ride-jump-602w.avif  [desktop/free-ride-jump-602w.avif]
 PASS  index.html on phone: no failed requests
+FAIL  offers on desktop: all 6 card links fully in view when focused from the keyboard  [6 seen; hidden: Ask about this bike]
+FAIL  offers on phone: all 6 card links fully in view when focused from the keyboard  [6 seen; hidden: View on the Cannondale w, Ask about this bike, View on the Trek website]
+PASS  offers: mouse click on the half-visible link still works  [Ask about this bike, dialog open: true]
+PASS  offers: no script errors
 
-18 passed, 35 failed
+20 passed, 37 failed
