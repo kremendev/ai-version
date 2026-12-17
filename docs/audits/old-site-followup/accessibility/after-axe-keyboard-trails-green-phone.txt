@@ -1,0 +1,31 @@
+
+# Audit of http://localhost:4100/highland-wheelhouse/trails/green (mobile 390x844)
+
+## axe-core 4.14.1: 0 violated rules, 1 need manual review, 31 passed
+- (review) color-contrast: Elements must meet minimum color contrast ratio thresholds (10)
+
+## Structure
+Landmarks: {"header":1,"nav":1,"main":1,"footer":0}; skip link: true
+Headings:
+  H1 Wrong turn
+Images: 2 total, 0 lazy; missing width/height: 0 []
+Links with href="#": 0 []
+Targets under 24x24 px: 5
+    46x20 (inline text link, exempt) <a href="/highland-wheelhouse/index.html">Home</a>
+    42x20 (inline text link, exempt) <a href="/highland-wheelhouse/index.html#offers">Bikes</a>
+    41x20 (inline text link, exempt) <a href="/highland-wheelhouse/index.html#trails">Trails</a>
+    109x20 (inline text link, exempt) <a href="/highland-wheelhouse/index.html#servicing">Bike Servicing</a>
+    68x20 (inline text link, exempt) <a href="/highland-wheelhouse/index.html#hire">Bike Hire</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok
+
+## Keyboard: Tab order (focus indicator = outline or box-shadow while focused)
+   1. <a> "Skip to main content" href=#main | indicator: yes (solid 3px rgb(255, 255, 255))
+   2. <a> "Home" href=/highland-wheelhouse/index.html | indicator: yes (solid 3px rgb(255, 255, 255))
+   3. <a> "Bikes" href=/highland-wheelhouse/index.html#offers | indicator: yes (solid 3px rgb(255, 255, 255))
+   4. <a> "Trails" href=/highland-wheelhouse/index.html#trails | indicator: yes (solid 3px rgb(255, 255, 255))
+   5. <a> "Bike Servicing" href=/highland-wheelhouse/index.html#servicing | indicator: yes (solid 3px rgb(255, 255, 255))
+   6. <a> "Bike Hire" href=/highland-wheelhouse/index.html#hire | indicator: yes (solid 3px rgb(255, 255, 255))
+   7. <a> "Contact us" href=/highland-wheelhouse/index.html#contact | indicator: yes (solid 3px rgb(255, 255, 255))
+   8. <a> "Back to the shop" href=/highland-wheelhouse/index.html | indicator: yes (solid 3px rgb(255, 255, 255))
+   9. <a> "See the trails" href=/highland-wheelhouse/index.html#trails | indicator: yes (solid 3px rgb(255, 255, 255))
+  10. (focus left the page / body)

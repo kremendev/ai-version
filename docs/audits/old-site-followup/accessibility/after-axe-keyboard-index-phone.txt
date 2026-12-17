@@ -1,0 +1,120 @@
+
+# Audit of http://localhost:4100/highland-wheelhouse/index.html (mobile 390x844)
+
+## axe-core 4.14.1: 0 violated rules, 1 need manual review, 53 passed
+- (review) color-contrast: Elements must meet minimum color contrast ratio thresholds (24)
+
+## Structure
+Landmarks: {"header":1,"nav":2,"main":1,"footer":1}; skip link: true
+Headings:
+  H1 Ride Wilderness Forest
+  H2 Everything for a day on the trails
+  H3 Bike hire
+  H3 Servicing
+  H3 New bikes
+  H3 Green to Black trails
+  H3 Free-ride area
+  H3 Kit, clothing and advice
+  H2 This month’s offers
+  H3 Cube Kid 240
+  H3 Cannondale Synapse Disc Tiagra (2024)
+  H3 Cube Attain Race Disc (2025)
+  H3 Whyte Women’s Ridgeway
+  H3 Trek Superfly 5 (2025)
+  H3 Trek Superfly 20
+  H2 Trails for every ride
+  H2 Hire and servicing prices
+  H3 Plan your hire
+  H4 Bike
+  H4 How long
+  H4 Your price
+  H2 £30
+  H3 Bike hire
+  H3 Servicing
+  H3 Visit the shop
+  H2 Offers and events by email
+  H2 Contact us
+Images: 18 total, 0 lazy; missing width/height: 9 ["assets/icons/arrow-up-right.svg","assets/icons/arrow-up-right.svg","assets/images/offer-photo-coming-soon.svg","assets/images/desktop/offer-cannondale-synapse-800w.avif","assets/images/desktop/offer-cube-attain-race-800w.avif","assets/images/desktop/offer-whyte-ridgeway-800w.avif","assets/images/desktop/offer-trek-superfly-5-800w.avif","assets/images/offer-photo-coming-soon.svg","assets/images/desktop/trails-forest-descent-1102w.avif"]
+Links with href="#": 0 []
+Targets under 24x24 px: 30
+    46x20 (inline text link, exempt) <a href="#top" aria-current="page">Home</a>
+    42x20 (inline text link, exempt) <a href="#offers">Bikes</a>
+    41x20 (inline text link, exempt) <a href="#trails">Trails</a>
+    109x20 (inline text link, exempt) <a href="#servicing">Bike Servicing</a>
+    68x20 (inline text link, exempt) <a href="#hire">Bike Hire</a>
+    192x23 <a class="text-link" href="#offers"> See this month’s offers <span aria-hidden="true">→</s
+    143x19 (inline text link, exempt) <a href="tel:+441999721724522">01999721 724 522</a>
+    118x21 (inline text link, exempt) <a class="text-link open-contact" href="#contact"> Ask the team <span aria-hidden="true">→
+    197x23 <a class="offer-card-link text-link" href="https://info.cube.eu/product?a=223140&amp;pt=1&
+    252x23 <a class="offer-card-link text-link" href="https://www.cannondale.com/en-us/bikes/road/end
+    197x23 <a class="offer-card-link text-link" href="https://info.cube.eu/product?a=825210&amp;h=en"
+    146x23 <a class="offer-card-link text-link open-contact" href="#contact">Ask about this bike</a>
+    146x23 <a class="offer-card-link text-link open-contact" href="#contact">Ask about this bike</a>
+    190x23 <a class="offer-card-link text-link" href="https://www.trekbikes.com/gb/en_GB/bikes/mounta
+    119x23 <a class="trail-link text-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link text-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link text-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link text-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link text-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link text-link" href="#hire">Hire a bike for it</a>
+    302x21 <a href="tel:+441999721724522">📞 01999721 724 522</a>
+    302x21 <a href="mailto:hello@highlandwheelhouse.co.uk"> ✉️ hello@highlandwheelhouse.co.uk </a>
+    39x19 (inline text link, exempt) <a href="#offers">Bikes</a>
+    102x19 (inline text link, exempt) <a href="#servicing">Bike Servicing</a>
+    64x19 (inline text link, exempt) <a href="#hire">Bike Hire</a>
+    58x19 (inline text link, exempt) <a class="open-contact" href="#contact">Contact</a>
+    350x21 <input class="form-input" id="newsletter-email" type="email" name="EMAIL" autocomplete="em
+    18x18 <input type="checkbox" name="consent" required="" aria-describedby="newsletter-consent-err
+    100x19 (inline text link, exempt) <a href="privacy.html">privacy policy</a>
+    350x22 <a href="privacy.html">Privacy policy</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok
+
+## Keyboard: Tab order (focus indicator = outline or box-shadow while focused)
+   1. <a> "Skip to main content" href=#main | indicator: yes (solid 3px rgb(255, 255, 255))
+   2. <a> "Home" href=#top | indicator: yes (solid 3px rgb(255, 255, 255))
+   3. <a> "Bikes" href=#offers | indicator: yes (solid 3px rgb(255, 255, 255))
+   4. <a> "Trails" href=#trails | indicator: yes (solid 3px rgb(255, 255, 255))
+   5. <a> "Bike Servicing" href=#servicing | indicator: yes (solid 3px rgb(255, 255, 255))
+   6. <a> "Bike Hire" href=#hire | indicator: yes (solid 3px rgb(255, 255, 255))
+   7. <a> "Contact us" href=#contact | indicator: yes (solid 3px rgb(255, 255, 255))
+   8. <a> "Hire a bike" href=#hire | indicator: yes (solid 3px rgb(255, 255, 255))
+   9. <a> "See this month’s offers →" href=#offers | indicator: yes (solid 3px rgb(255, 255, 255))
+  10. <a> "01999721 724 522" href=tel:+441999721724522 | indicator: yes (solid 3px rgb(255, 255, 255))
+  11. <a> "From £18 Bike hire More than 100 bikes: full-" href=#hire | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  12. <a> "Green to Black trails Graded trails and a fre" href=#trails-gallery | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  13. <a> "Ask the team →" href=#contact | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  14. <button> "Next bikes" | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  15. <a> "View on the Cube website" href=https://info.cube.eu/product?a=223140&pt=1&v=diamond&h=en | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  16. <a> "View on the Cannondale website" href=https://www.cannondale.com/en-us/bikes/road/endurance/synapse/synapse-2/2023 | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  17. <a> "View on the Cube website" href=https://info.cube.eu/product?a=825210&h=en | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  18. <a> "Ask about this bike" href=#contact | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  19. <a> "Ask about this bike" href=#contact | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  20. <a> "View on the Trek website" href=https://www.trekbikes.com/gb/en_GB/bikes/mountain-bikes/kids-mountain-bikes/superfly-20/p/17163/ | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  21. <summary> "GreenEasy" | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  22. <a> "Hire a bike for it" href=#hire | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  23. <summary> "BlueModerate" | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  24. <summary> "RedDifficult" | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  25. <summary> "BlackSevere" | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  26. <summary> "Free-ride areaAll levels" | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  27. <summary> "Fort InversNearby" | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  28. <button> "Adult hardtail MTB" | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  29. <button> "Adult road bike" | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  30. <button> "Junior hardtail" | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  31. <button> "4 hours" | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  32. <button> "Full day" | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  33. <button> "Reserve this bike" | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  34. <a> "📞 01999721 724 522" href=tel:+441999721724522 | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  35. <a> "✉️ hello@highlandwheelhouse.co.uk" href=mailto:hello@highlandwheelhouse.co.uk | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  36. <a> "Contact us" href=#contact | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  37. <a> "Get directions" href=https://www.google.com/maps/search/Wilderness+Forest+Fort+Coe | indicator: yes (solid 3px rgb(31, 31, 31)) | scrolled into view: no
+  38. <a> "Bikes" href=#offers | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  39. <a> "Bike Servicing" href=#servicing | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  40. <a> "Bike Hire" href=#hire | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  41. <a> "Contact" href=#contact | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  42. <input> "" | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  43. <button> "Sign up" | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  44. <input> "on" | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  45. <a> "privacy policy" href=privacy.html | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  46. <a> "hello@highlandwheelhouse.co.uk" href=mailto:hello@highlandwheelhouse.co.uk | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  47. <a> "Privacy policy" href=privacy.html | indicator: yes (solid 3px rgb(255, 255, 255)) | scrolled into view: no
+  48. (focus left the page / body)

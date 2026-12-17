@@ -1,0 +1,55 @@
+PASS  404 at /missing-page: no failed requests
+PASS  404 at /missing-page: styled (h1 in Poppins)  [Poppins, system-ui, sans-serif]
+PASS  404 at /missing-page: all 1 link targets answer 200
+FAIL  404 at /trails/green: no failed requests  [404 trails/css/main.css, 404 trails/css/pages/not-found.css, 404 trails/css/media.css, 404 trails/assets/images/desktop/logo-white-398w.avif, 404 trails/assets/images/gallery/trail-black-1536w.avif, 404 trails/assets/icons/favicon.svg]
+FAIL  404 at /trails/green: styled (h1 in Poppins)  ["Times New Roman"]
+FAIL  404 at /trails/green: all 1 link targets answer 200  [404 trails/index.html]
+FAIL  404 at /a/b/c/d/: no failed requests  [404 a/b/c/d/css/main.css, 404 a/b/c/d/css/pages/not-found.css, 404 a/b/c/d/css/media.css, 404 a/b/c/d/assets/images/desktop/logo-white-398w.avif, 404 a/b/c/d/assets/images/gallery/trail-black-1536w.avif, 404 a/b/c/d/assets/icons/favicon.svg]
+FAIL  404 at /a/b/c/d/: styled (h1 in Poppins)  ["Times New Roman"]
+FAIL  404 at /a/b/c/d/: all 1 link targets answer 200  [404 a/b/c/d/index.html]
+FAIL  skip link on /index.html: first Tab stop  [Home]
+PASS  skip link on /index.html: visible when focused
+FAIL  skip link on /index.html: next Tab lands inside <main>, same page  [{"path":"/highland-wheelhouse/index.html","inMain":false}]
+FAIL  skip link on /privacy.html: first Tab stop  [Home]
+PASS  skip link on /privacy.html: visible when focused
+FAIL  skip link on /privacy.html: next Tab lands inside <main>, same page  [{"path":"/highland-wheelhouse/index.html","inMain":false}]
+FAIL  skip link on /trails/green: first Tab stop  [Home]
+PASS  skip link on /trails/green: visible when focused
+FAIL  skip link on /trails/green: next Tab lands inside <main>, same page  [{"path":"/highland-wheelhouse/trails/index.html","inMain":false}]
+FAIL  focus ring nav a  [nav a: auto 1px rgb(16, 16, 16)]
+FAIL  focus ring .button-main  [.button-main: auto 1px rgb(16, 16, 16)]
+FAIL  focus ring .hire-choice-bike button  [.hire-choice-bike button: auto 1px rgb(16, 16, 16)]
+FAIL  focus ring footer a  [footer a: auto 1px rgb(16, 16, 16)]
+FAIL  hire table: 2 column headers, 3 row headers, caption  [{"cls":"price-table","caption":"","col":0,"row":0,"colspan":0}]
+FAIL  servicing table: 3 row headers, caption  [{"cls":"price-table","caption":"","col":0,"row":0,"colspan":1}]
+FAIL  includes: a list of 4 points, not a table  [{"tables":1,"items":0}]
+FAIL  opening hours table: 2 row headers  [{"cls":"price-includes-table","caption":"","col":0,"row":0,"colspan":1}]
+FAIL  hire: starting state pressed = MTB + full day  [,,,,]
+FAIL  hire: groups labelled "Bike" and "How long"  [null: | null:]
+FAIL  hire: price region is aria-live="polite"  [null]
+FAIL  hire: road bike + 4 hours -> pressed follows, price £18  [,,,, £18]
+FAIL  contact: empty form stays open, focus on first error, no message  [{"open":true,"focused":"name","status":"(none)"}]
+FAIL  contact: valid form shows no alert()  [Thank you! We will get back to you soon.]
+FAIL  contact: message shown in the dialog (role=status)
+FAIL  contact: message says nothing was sent and gives the email
+PASS  contact: form cleared after the message
+PASS  contact: message cleared when the dialog opens again
+PASS  contact: no script errors
+FAIL  token --color-orange = #d48424 (client)  [#d98326]
+FAIL  token --color-cream = #f6f3f0 (client)  [#f6f3ef]
+FAIL  unused --color-black removed  [#000000]
+FAIL  no TODO left in index.html
+FAIL  bento hire on desktop: desktop/bike-hire-riders-1400w.avif  [desktop/bike-hire-riders-1400w.webp]
+PASS  bento servicing on desktop: desktop/servicing-cassette-640w.avif  [desktop/servicing-cassette-640w.avif]
+PASS  bento bikes on desktop: desktop/offer-whyte-ridgeway-800w.avif  [desktop/offer-whyte-ridgeway-800w.avif]
+PASS  bento trails on desktop: desktop/trails-sunset-ridge-602w.avif  [desktop/trails-sunset-ridge-602w.avif]
+PASS  bento freeride on desktop: desktop/free-ride-jump-602w.avif  [desktop/free-ride-jump-602w.avif]
+PASS  index.html on desktop: no failed requests
+FAIL  bento hire on phone: phone/bike-hire-riders-700w.avif  [desktop/bike-hire-riders-1400w.webp]
+PASS  bento servicing on phone: desktop/servicing-cassette-640w.avif  [desktop/servicing-cassette-640w.avif]
+FAIL  bento bikes on phone: phone/offer-whyte-ridgeway-500w.avif  [desktop/offer-whyte-ridgeway-800w.avif]
+PASS  bento trails on phone: desktop/trails-sunset-ridge-602w.avif  [desktop/trails-sunset-ridge-602w.avif]
+PASS  bento freeride on phone: desktop/free-ride-jump-602w.avif  [desktop/free-ride-jump-602w.avif]
+PASS  index.html on phone: no failed requests
+
+18 passed, 35 failed

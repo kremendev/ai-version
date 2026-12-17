@@ -1,0 +1,1 @@
+html-validate 9 (preset html-validate:standard) on index, privacy and 404, baseline and after: exit code 0 (0 = no errors)

@@ -1,10 +1,11 @@
 // Tabs through each page and checks that every focus ring is drawn and not cut off by an ancestor
 // with overflow other than visible. The ring counts if it is on the element or on an ancestor
-// (for example a card drawn with :has()). Usage: node focus-clip.mjs <base url> [--mobile]
+// (for example a card drawn with :has()). Usage: node focus-clip.mjs <base url> [--mobile] [--pages=a,b,c]
 import puppeteer from 'puppeteer-core';
 const base = process.argv[2];
 const mobile = process.argv.includes('--mobile');
-const pages = ['', 'bikes/', 'bike-hire/', 'servicing/', 'trails/', 'contact/', 'privacy-policy/', 'missing-page/'];
+const pagesArg = process.argv.find((a) => a.startsWith('--pages='));
+const pages = pagesArg ? pagesArg.slice(8).split(',') : ['', 'bikes/', 'bike-hire/', 'servicing/', 'trails/', 'contact/', 'privacy-policy/', 'missing-page/'];
 const b = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--headless=new'] });
 const p = await b.newPage();
 await p.setViewport(mobile ? { width: 375, height: 812, isMobile: true, hasTouch: true } : { width: 1366, height: 900 });
