@@ -42,6 +42,7 @@ export function SiteHeader() {
                   widths={logos.colour.widths}
                   sizes="171px"
                   phone={logos.colour.phone}
+                  priority
                />
             </Link>
 
