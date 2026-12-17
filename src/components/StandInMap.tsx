@@ -28,6 +28,8 @@ export function StandInMap() {
          const L = await import('leaflet');
          if (cancelled) return;
          map = L.map(element, { scrollWheelZoom: false }).setView([lat, lng], 13);
+         // Text-only credit for Leaflet (the default adds an SVG flag inside the link)
+         map.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>');
          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -39,9 +41,7 @@ export function StandInMap() {
             weight: 3,
             fillColor: '#d48424',
             fillOpacity: 1,
-         })
-            .addTo(map)
-            .bindTooltip(`${name} (stand-in location)`, { permanent: true, direction: 'top', offset: [0, -12] });
+         }).addTo(map);
       }
 
       // Wait until the map is near the screen before downloading anything
@@ -64,11 +64,18 @@ export function StandInMap() {
    }, []);
 
    return (
-      <div
-         ref={containerRef}
-         className={styles.map}
-         role="region"
-         aria-label={`Map showing ${name}, the stand-in location for the shop`}
-      />
+      <figure className={styles.figure}>
+         <div
+            ref={containerRef}
+            className={styles.map}
+            role="region"
+            aria-label={`Map showing ${name}, the stand-in location for the shop`}
+         />
+         {/* Legend under the map, not a label on it, so the text never sits on map tiles */}
+         <figcaption className={styles.legend}>
+            <span className={styles.key} aria-hidden="true" />
+            {name} (stand-in location)
+         </figcaption>
+      </figure>
    );
 }

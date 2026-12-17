@@ -6,23 +6,32 @@ interface PictureProps {
    name: string;
    alt: string;
    desktop: ImageSize;
+   /** Smaller desktop widths that also exist as files, e.g. [720] */
+   widths?: readonly number[];
+   /** How wide the photo shows on screen, so the browser can pick a width from `widths` */
+   sizes?: string;
    /** A separate crop for phones (screens up to 767px) */
    phone?: ImageSize;
    /** true for the main photo at the top of a page: loads first, never lazily */
    priority?: boolean;
    className?: string;
-   /** Photo folder inside public/images when it isn't desktop/ and phone/ */
-   folder?: string;
 }
 
 /**
  * Responsive photo. Browsers pick AVIF when they can and fall back to WebP;
- * phones get their own smaller crop when one exists. width and height stop
- * the page jumping while the photo loads.
+ * phones get their own crop when one exists, and wider screens pick the
+ * smallest width that is still sharp. width and height stop the page jumping
+ * while the photo loads.
  */
-export function Picture({ name, alt, desktop, phone, priority = false, className, folder }: PictureProps) {
-   const desktopPath = folder ? `/images/${folder}/${name}-${desktop.width}w` : `/images/desktop/${name}-${desktop.width}w`;
-   const phonePath = phone ? `/images/phone/${name}-${phone.width}w` : null;
+export function Picture({ name, alt, desktop, widths = [], sizes, phone, priority = false, className }: PictureProps) {
+   /** "file-720w.avif 720w, file-1379w.avif 1379w" for one format. */
+   const desktopSrcSet = (format: 'avif' | 'webp') =>
+      [...widths, desktop.width]
+         .map((width) => `${asset(`/images/desktop/${name}-${width}w.${format}`)} ${width}w`)
+         .join(', ');
+   const phonePath = phone ? asset(`/images/phone/${name}-${phone.width}w`) : null;
+   // Width descriptors need sizes; without extra widths a single file is enough
+   const desktopSizes = widths.length > 0 ? (sizes ?? '100vw') : undefined;
 
    return (
       <picture className={className}>
@@ -31,23 +40,25 @@ export function Picture({ name, alt, desktop, phone, priority = false, className
                <source
                   media="(max-width: 767px)"
                   type="image/avif"
-                  srcSet={asset(`${phonePath}.avif`)}
+                  srcSet={`${phonePath}.avif`}
                   width={phone.width}
                   height={phone.height}
                />
                <source
                   media="(max-width: 767px)"
                   type="image/webp"
-                  srcSet={asset(`${phonePath}.webp`)}
+                  srcSet={`${phonePath}.webp`}
                   width={phone.width}
                   height={phone.height}
                />
             </>
          )}
-         <source type="image/avif" srcSet={asset(`${desktopPath}.avif`)} />
+         <source type="image/avif" srcSet={desktopSrcSet('avif')} sizes={desktopSizes} />
          {/* A plain <img> on purpose: the site is static, so next/image can't resize at request time */}
          <img
-            src={asset(`${desktopPath}.webp`)}
+            src={asset(`/images/desktop/${name}-${desktop.width}w.webp`)}
+            srcSet={widths.length > 0 ? desktopSrcSet('webp') : undefined}
+            sizes={desktopSizes}
             alt={alt}
             width={desktop.width}
             height={desktop.height}

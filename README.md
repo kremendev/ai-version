@@ -130,7 +130,7 @@ ai-version/
 
 ## How the main parts work
 
-- **Images:** `Picture` serves AVIF with a WebP fallback, plus a phone crop where there is one. Every image has `width` and `height`, so the page doesn't jump while it loads. The hero image loads first (`fetchpriority="high"`); the rest load lazily.
+- **Images:** `Picture` serves AVIF with a WebP fallback, plus a phone crop where there is one. Large desktop photos also have a smaller width (listed in `widths` in the data files) and a `sizes` hint, so a laptop doesn't download a 1379 px photo to show it at 594 px. Every image has `width` and `height`, so the page doesn't jump while it loads. The hero image loads first (`fetchpriority="high"`); the rest load lazily.
 - **Forms:** they work without JavaScript, using the HTML `required`, `type`, `min` and `max` checks and a direct post. With JavaScript, TypeScript checks in `src/lib/validation.ts` take over. There's an error summary that takes focus, an error next to each field (linked with `aria-describedby`), errors that update as you fix them, and a status message once the form is sent. A hidden `_gotcha` field catches spam bots.
 - **Newsletter:** a separate form that posts to Mailchimp, with a required consent checkbox and a link to the privacy policy.
 - **Map:** Leaflet only downloads when the map is about to scroll into view.

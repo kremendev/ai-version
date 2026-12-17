@@ -30,6 +30,8 @@ export function BikeCard({ bike, headingLevel = 3, showSpecs = false }: BikeCard
                   name={bike.image.name}
                   alt={bike.image.alt}
                   desktop={bike.image.desktop}
+                  widths={bike.image.widths}
+                  sizes="(min-width: 1100px) 390px, (min-width: 700px) 50vw, 100vw"
                   phone={bike.image.phone}
                />
             ) : (

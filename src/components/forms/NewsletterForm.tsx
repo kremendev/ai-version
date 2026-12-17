@@ -54,7 +54,7 @@ export function NewsletterForm() {
 
    return (
       <form
-         id={FORM_ID}
+         id={`${FORM_ID}-form`}
          className={styles.form}
          action={MAILCHIMP_ACTION_URL}
          method="POST"

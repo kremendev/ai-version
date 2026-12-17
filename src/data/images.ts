@@ -10,6 +10,7 @@ export const images = {
       name: 'hero-forest-trail',
       alt: 'A rider on a forest trail',
       desktop: { width: 1379, height: 1034 },
+      widths: [720],
       phone: { width: 780, height: 920 },
    },
    hireRiders: {
@@ -28,11 +29,13 @@ export const images = {
       name: 'trails-sunset-ridge',
       alt: 'A rider on a ridge trail at sunset',
       desktop: { width: 602, height: 385 },
+      widths: [400],
    },
    visitRocks: {
       name: 'visit-rider-rocks',
       alt: 'A rider on rocks between pine trees',
       desktop: { width: 1379, height: 1034 },
+      widths: [720],
       phone: { width: 780, height: 720 },
    },
    riderMeadow: {
@@ -44,6 +47,6 @@ export const images = {
 
 /** The colour logo (header) and the white logo (footer, dark background). */
 export const logos = {
-   colour: { name: 'logo-colour', desktop: { width: 398, height: 112 }, phone: { width: 313, height: 88 } },
-   white: { name: 'logo-white', desktop: { width: 398, height: 112 }, phone: { width: 228, height: 64 } },
+   colour: { name: 'logo-colour', desktop: { width: 398, height: 112 }, widths: [200], phone: { width: 313, height: 88 } },
+   white: { name: 'logo-white', desktop: { width: 398, height: 112 }, widths: [200], phone: { width: 228, height: 64 } },
 } as const;

@@ -84,7 +84,12 @@ export default function HomePage() {
                   <OpenStatus />
                </div>
                <div className={styles.heroMedia}>
-                  <Picture {...images.heroTrail} priority className={styles.heroPhoto} />
+                  <Picture
+                     {...images.heroTrail}
+                     sizes="(min-width: 1000px) min(50vw, 610px), 100vw"
+                     priority
+                     className={styles.heroPhoto}
+                  />
                   <p className={styles.heroTag}>
                      Hire from <strong>{formatPrice(lowestHirePrice)}</strong>
                   </p>
@@ -128,7 +133,11 @@ export default function HomePage() {
                      </div>
                   </li>
                   <li className={styles.tile}>
-                     <Picture {...images.trailsSunset} className={styles.tilePhoto} />
+                     <Picture
+                        {...images.trailsSunset}
+                        sizes="(min-width: 1000px) 390px, (min-width: 700px) 50vw, 100vw"
+                        className={styles.tilePhoto}
+                     />
                      <div className={styles.tileBody}>
                         <h3>
                            <Link href="/trails/" className={styles.tileLink}>
@@ -139,7 +148,9 @@ export default function HomePage() {
                      </div>
                   </li>
                   <li className={`${styles.tile} ${styles.tileWide}`}>
-                     {tileBike?.image && <Picture {...tileBike.image} className={styles.tilePhoto} />}
+                     {tileBike?.image && (
+                        <Picture {...tileBike.image} sizes="(min-width: 1000px) 660px, 100vw" className={styles.tilePhoto} />
+                     )}
                      <div className={styles.tileBody}>
                         <h3>
                            <Link href="/bikes/" className={styles.tileLink}>
@@ -232,7 +243,11 @@ export default function HomePage() {
          {/* Visit */}
          <section className="section" aria-labelledby="visit-title">
             <div className="container split">
-               <Picture {...images.visitRocks} className="rounded-photo" />
+               <Picture
+                  {...images.visitRocks}
+                  sizes="(min-width: 900px) min(50vw, 600px), 100vw"
+                  className="rounded-photo"
+               />
                <div className="stack">
                   <p className="eyebrow">Visit us</p>
                   <h2 id="visit-title">Find the shop</h2>

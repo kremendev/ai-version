@@ -105,7 +105,7 @@ export function HireBookingForm() {
 
    return (
       <form
-         id={FORM_ID}
+         id={`${FORM_ID}-form`}
          className={styles.form}
          action={FORMSPREE_ENDPOINT}
          method="POST"

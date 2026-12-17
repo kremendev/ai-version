@@ -39,8 +39,9 @@ export function SiteHeader() {
                   name={logos.colour.name}
                   alt="Highland Wheelhouse home"
                   desktop={logos.colour.desktop}
+                  widths={logos.colour.widths}
+                  sizes="171px"
                   phone={logos.colour.phone}
-                  priority
                />
             </Link>
 

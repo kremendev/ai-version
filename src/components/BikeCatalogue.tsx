@@ -33,7 +33,8 @@ export function BikeCatalogue() {
 
    return (
       <>
-         <form className={styles.filters} aria-label="Filter bikes" onSubmit={(event) => event.preventDefault()}>
+         {/* A group, not a form: the filters apply at once, so there is nothing to submit */}
+         <div className={styles.filters} role="group" aria-label="Filter bikes">
             <fieldset className={styles.group}>
                <legend className={styles.legend}>Type</legend>
                <div className={styles.chips}>
@@ -69,7 +70,7 @@ export function BikeCatalogue() {
                   ))}
                </div>
             </fieldset>
-         </form>
+         </div>
 
          <p className={styles.count} role="status">
             Showing {visible.length} of {bikes.length} bikes

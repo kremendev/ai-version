@@ -20,6 +20,8 @@ export interface SiteImage {
    /** Text alternative read by screen readers; empty for decoration */
    alt: string;
    desktop: ImageSize;
+   /** Extra, smaller desktop widths saved as files too, for srcset */
+   widths?: number[];
    phone?: ImageSize;
 }
 

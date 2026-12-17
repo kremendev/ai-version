@@ -24,6 +24,8 @@ export function SiteFooter() {
                   name={logos.white.name}
                   alt="Highland Wheelhouse"
                   desktop={logos.white.desktop}
+                  widths={logos.white.widths}
+                  sizes="200px"
                   phone={logos.white.phone}
                   className={styles.logo}
                />
