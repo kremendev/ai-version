@@ -100,13 +100,17 @@
    text-decoration: underline;
 }
 
-.tileLink:focus-visible {
-   outline: none;
-}
-
-.tileLink:focus-visible::after {
+/* The tile draws the focus ring: its overflow: hidden would clip a ring drawn by the link.
+   Browsers without :has() keep the link's own ring on the heading instead. */
+.tile:has(.tileLink:focus-visible) {
    outline: 3px solid var(--focus-color);
    outline-offset: 3px;
+}
+
+@supports selector(:has(*)) {
+   .tileLink:focus-visible {
+      outline: none;
+   }
 }
 
 /* Offers */

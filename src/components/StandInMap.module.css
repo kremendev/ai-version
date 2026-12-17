@@ -18,6 +18,9 @@
 
 /* Solid credit box (Leaflet's is see-through) and brand-green links that pass contrast on white */
 .map :global(.leaflet-control-attribution) {
+   /* Inset from the map's edge, so the focus ring on its links isn't cut off by the rounded map */
+   margin: 0 0.5rem 0.5rem 0;
+   border-radius: var(--radius-s);
    background: var(--color-white);
    color: var(--color-ink-strong);
    font-size: 0.8rem;

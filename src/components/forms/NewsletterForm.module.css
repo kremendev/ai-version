@@ -14,9 +14,9 @@
    font-weight: 600;
 }
 
-.inline {
-   display: grid;
-   gap: var(--space-xs);
+/* Button keeps its own width instead of stretching across the grid */
+.submit {
+   justify-self: start;
 }
 
 /* Error text on dark green needs a lighter red to stay readable */
@@ -35,10 +35,4 @@
 
 .message[data-kind='failed'] {
    color: #ffc4bd;
-}
-
-@media (min-width: 480px) {
-   .inline {
-      grid-template-columns: minmax(0, 1fr) auto;
-   }
 }

@@ -67,23 +67,18 @@ export function NewsletterForm() {
                Email address
             </label>
             {errors.email && <FieldError id={`${FORM_ID}-email-error`} message={errors.email} />}
-            <div className={styles.inline}>
-               <input
-                  ref={emailRef}
-                  id={`${FORM_ID}-email`}
-                  className={formStyles.control}
-                  type="email"
-                  name="EMAIL"
-                  autoComplete="email"
-                  spellCheck={false}
-                  required
-                  aria-invalid={errors.email ? true : undefined}
-                  aria-describedby={errors.email ? `${FORM_ID}-email-error` : undefined}
-               />
-               <button type="submit" className="button button-primary">
-                  Sign up<span className="visually-hidden"> (opens Mailchimp in a new tab)</span>
-               </button>
-            </div>
+            <input
+               ref={emailRef}
+               id={`${FORM_ID}-email`}
+               className={formStyles.control}
+               type="email"
+               name="EMAIL"
+               autoComplete="email"
+               spellCheck={false}
+               required
+               aria-invalid={errors.email ? true : undefined}
+               aria-describedby={errors.email ? `${FORM_ID}-email-error` : undefined}
+            />
          </div>
 
          <div className={styles.field}>
@@ -105,6 +100,11 @@ export function NewsletterForm() {
                </span>
             </label>
          </div>
+
+         {/* After the consent box, so keyboard and screen reader users meet it before the button */}
+         <button type="submit" className={`button button-primary ${styles.submit}`}>
+            Sign up<span className="visually-hidden"> (opens Mailchimp in a new tab)</span>
+         </button>
 
          {/* Mailchimp's own bot trap: must stay empty */}
          <div className={formStyles.trap} aria-hidden="true">
