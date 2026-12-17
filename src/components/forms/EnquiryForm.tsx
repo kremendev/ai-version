@@ -126,7 +126,8 @@ export function EnquiryForm() {
             </Field>
             <Field id={`${FORM_ID}-topic`} label="What is it about?" error={errors.topic}>
                {(control) => (
-                  <select {...control} ref={topicRef} name="topic" required defaultValue="General question">
+                  // Not `required`: a topic is always chosen, and HTML only allows required on a select with an empty first option
+                  <select {...control} ref={topicRef} name="topic" defaultValue="General question">
                      {TOPICS.map((topic) => (
                         <option key={topic.value} value={topic.value}>
                            {topic.label}

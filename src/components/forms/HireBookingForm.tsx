@@ -154,10 +154,10 @@ export function HireBookingForm() {
          <div className={styles.row}>
             <Field id={`${FORM_ID}-bike`} label="Type of bike" error={errors.bike}>
                {(control) => (
+                  // Not `required`: a bike is always chosen, and HTML only allows required on a select with an empty first option
                   <select
                      {...control}
                      name="bike"
-                     required
                      value={bike?.bike}
                      onChange={(event) => {
                         const chosen = hirePrices.find((item) => item.bike === event.target.value);
