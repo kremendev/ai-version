@@ -1,0 +1,17 @@
+bike-hire-desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.5 s | 0 ms | 0 | 446 KiB | 45 req
+bike-hire-mobile | 100 | 100 | 100 | 100 | 1.0 s | 1.0 s | 10 ms | 0 | 329 KiB | 28 req
+bikes-desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.5 s | 0 ms | 0 | 425 KiB | 50 req
+bikes-mobile | 100 | 100 | 100 | 100 | 0.9 s | 0.9 s | 60 ms | 0 | 411 KiB | 37 req
+contact-desktop | 100 | 100 | 100 | 100 | 0.2 s | 0.2 s | 0 ms | 0 | 531 KiB | 56 req
+contact-mobile | 100 | 100 | 100 | 100 | 0.9 s | 0.9 s | 50 ms | 0 | 279 KiB | 28 req
+home-desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.6 s | 0 ms | 0 | 848 KiB | 51 req
+home-mobile-applied-throttling | 81 | 100 | 100 | 100 | 2.2 s | 4.6 s | 80 ms | 0 | 567 KiB | 36 req
+home-mobile-run1 | 100 | 100 | 100 | 100 | 1.0 s | 1.7 s | 30 ms | 0 | 610 KiB | 37 req
+home-mobile-run2 | 100 | 100 | 100 | 100 | 0.9 s | 1.6 s | 60 ms | 0 | 610 KiB | 37 req
+home-mobile-run3 | 100 | 100 | 100 | 100 | 0.9 s | 1.6 s | 30 ms | 0 | 610 KiB | 37 req
+privacy-policy-desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.3 s | 0 ms | 0 | 290 KiB | 44 req
+privacy-policy-mobile | 100 | 100 | 100 | 100 | 1.0 s | 1.0 s | 40 ms | 0 | 272 KiB | 27 req
+servicing-desktop | 100 | 100 | 100 | 100 | 0.3 s | 0.4 s | 0 ms | 0 | 306 KiB | 46 req
+servicing-mobile | 100 | 100 | 100 | 100 | 0.9 s | 0.9 s | 50 ms | 0 | 283 KiB | 27 req
+trails-desktop | 100 | 100 | 100 | 100 | 0.2 s | 0.2 s | 0 ms | 0 | 755 KiB | 50 req
+trails-mobile | 100 | 100 | 100 | 100 | 0.9 s | 0.9 s | 20 ms | 0 | 561 KiB | 30 req

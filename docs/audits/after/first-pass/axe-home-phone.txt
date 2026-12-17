@@ -1,0 +1,39 @@
+
+# Audit of https://kremendev.github.io/ai-version/ (mobile 390x844)
+
+## axe-core 4.14.1: 0 violated rules, 0 need manual review, 48 passed
+
+## Structure
+Landmarks: {"header":1,"nav":3,"main":1,"footer":1}; skip link: true
+Headings:
+  H1 Ride the Highlands from our door
+  H2 Everything you need for a day on the trails
+  H3 Bike hire
+  H3 Servicing
+  H3 Trails
+  H3 Bikes on offer
+  H2 Bikes on offer
+  H3 Cannondale Synapse Disc Tiagra (2024)
+  H3 Cube Attain Race Disc (2025)
+  H3 Trek Superfly 5 (2025)
+  H2 How hire works
+  H3 Send a booking request
+  H3 Bring ID and a credit card
+  H3 Ride, and be back by 5pm
+  H2 Brands we stock
+  H3 Bikes
+  H3 Clothing and kit
+  H2 Find the shop
+  H2 Visit us
+  H2 Opening hours
+  H2 Pages
+  H2 Newsletter
+Images: 11 total, 9 lazy; missing width/height: 0 []
+Links with href="#": 0 []
+Targets under 24x24 px: 5
+    152x20 (inline text link, exempt) <a href="tel:+441999721724522">01999721 724 522</a>
+    259x20 (inline text link, exempt) <a href="mailto:hello@highlandwheelhouse.co.uk">hello@highlandwheelhouse.co.uk</a>
+    22x22 <input id="newsletter-consent" type="checkbox" required="" name="gdpr[YOUR_GDPR_ID]" value
+    107x20 (inline text link, exempt) <a href="/ai-version/privacy-policy/">privacy policy</a>
+    96x17 (inline text link, exempt) <a href="/ai-version/privacy-policy/">Privacy policy</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok

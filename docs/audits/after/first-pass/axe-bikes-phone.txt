@@ -1,0 +1,32 @@
+
+# Audit of https://kremendev.github.io/ai-version/bikes/ (mobile 390x844)
+
+## axe-core 4.14.1: 0 violated rules, 0 need manual review, 48 passed
+
+## Structure
+Landmarks: {"header":1,"nav":3,"main":1,"footer":1}; skip link: true
+Headings:
+  H1 Bikes on offer
+  H2 Cube Kid 240
+  H2 Cannondale Synapse Disc Tiagra (2024)
+  H2 Cube Attain Race Disc (2025)
+  H2 Whyte Women’s Ridgeway
+  H2 Trek Superfly 5 (2025)
+  H2 Trek Superfly 20
+  H2 Visit us
+  H2 Opening hours
+  H2 Pages
+  H2 Newsletter
+Images: 8 total, 7 lazy; missing width/height: 0 []
+Links with href="#": 0 []
+Targets under 24x24 px: 9
+    52x20 (inline text link, exempt) <a href="/ai-version/contact/?topic=bikes">Ask us</a>
+    171x22 <a class="small" href="https://info.cube.eu/product?a=223140&amp;pt=1&amp;v=diamond&amp;h=
+    196x22 <a class="small" href="https://info.cube.eu/product?a=825210&amp;h=en">Cube Attain Race on
+    232x22 <a class="small" href="https://www.trekbikes.com/gb/en_GB/bikes/mountain-bikes/kids-mounta
+    152x20 (inline text link, exempt) <a href="tel:+441999721724522">01999721 724 522</a>
+    259x20 (inline text link, exempt) <a href="mailto:hello@highlandwheelhouse.co.uk">hello@highlandwheelhouse.co.uk</a>
+    22x22 <input id="newsletter-consent" type="checkbox" required="" name="gdpr[YOUR_GDPR_ID]" value
+    107x20 (inline text link, exempt) <a href="/ai-version/privacy-policy/">privacy policy</a>
+    96x17 (inline text link, exempt) <a href="/ai-version/privacy-policy/">Privacy policy</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok

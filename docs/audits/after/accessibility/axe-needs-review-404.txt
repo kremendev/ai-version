@@ -1,0 +1,2 @@
+color-contrast | .check-list > li:nth-child(2) > a[href$="bikes/"] | Element's background color could not be determined because it is overlapped by another element | <a href="/ai-version/bikes/">Bikes</a>
+color-contrast | .check-list > li:nth-child(3) > a[href$="bike-hire/"] | Element's background color could not be determined because it is overlapped by another element | <a href="/ai-version/bike-hire/">Bike hire</a>

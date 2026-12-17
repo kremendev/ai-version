@@ -1,0 +1,68 @@
+
+# Audit of https://kremendev.github.io/ai-version/bikes/ (mobile 390x844)
+
+## axe-core 4.14.1: 0 violated rules, 0 need manual review, 48 passed
+
+## Structure
+Landmarks: {"header":1,"nav":3,"main":1,"footer":1}; skip link: true
+Headings:
+  H1 Bikes on offer
+  H2 Cube Kid 240
+  H2 Cannondale Synapse Disc Tiagra (2024)
+  H2 Cube Attain Race Disc (2025)
+  H2 Whyte Women’s Ridgeway
+  H2 Trek Superfly 5 (2025)
+  H2 Trek Superfly 20
+  H2 Visit us
+  H2 Opening hours
+  H2 Pages
+  H2 Newsletter
+Images: 8 total, 8 lazy; missing width/height: 0 []
+Links with href="#": 0 []
+Targets under 24x24 px: 9
+    52x20 (inline text link, exempt) <a href="/ai-version/contact/?topic=bikes">Ask us</a>
+    171x22 <a class="small" href="https://info.cube.eu/product?a=223140&amp;pt=1&amp;v=diamond&amp;h=
+    196x22 <a class="small" href="https://info.cube.eu/product?a=825210&amp;h=en">Cube Attain Race on
+    232x22 <a class="small" href="https://www.trekbikes.com/gb/en_GB/bikes/mountain-bikes/kids-mounta
+    152x20 (inline text link, exempt) <a href="tel:+441999721724522">01999721 724 522</a>
+    259x20 (inline text link, exempt) <a href="mailto:hello@highlandwheelhouse.co.uk">hello@highlandwheelhouse.co.uk</a>
+    22x22 <input id="newsletter-consent" type="checkbox" required="" name="gdpr[YOUR_GDPR_ID]" value
+    107x20 (inline text link, exempt) <a href="/ai-version/privacy-policy/">privacy policy</a>
+    96x17 (inline text link, exempt) <a href="/ai-version/privacy-policy/">Privacy policy</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok
+
+## Keyboard: Tab order (focus indicator = outline or box-shadow while focused)
+   1. <a> "Skip to main content" href=#main | indicator: yes (solid 3px rgb(212, 132, 36))
+   2. <a> "" href=/ai-version/ | indicator: yes (solid 3px rgb(31, 31, 31))
+   3. <button> "Menu" | indicator: yes (solid 3px rgb(31, 31, 31))
+   4. <a> "Ask us" href=/ai-version/contact/?topic=bikes | indicator: yes (solid 3px rgb(31, 31, 31))
+   5. <input> "all" | indicator: yes (solid 3px rgb(31, 31, 31))
+   6. <input> "any" | indicator: yes (solid 3px rgb(31, 31, 31))
+   7. <a> "Ask about this bike: Cube Kid 240" href=/ai-version/contact/?bike=cube-kid-240 | indicator: yes (solid 3px rgb(31, 31, 31))
+   8. <a> "Cube Kid 240 on cube.eu" href=https://info.cube.eu/product?a=223140&pt=1&v=diamond&h=en | indicator: yes (solid 3px rgb(31, 31, 31))
+   9. <a> "Ask about this bike: Cannondale Synapse Disc " href=/ai-version/contact/?bike=cannondale-synapse-disc-tiagra | indicator: yes (solid 3px rgb(31, 31, 31))
+  10. <a> "Cannondale Synapse 2 (2023) on cannondale.com" href=https://www.cannondale.com/en-us/bikes/road/endurance/synapse/synapse-2/2023 | indicator: yes (solid 3px rgb(31, 31, 31))
+  11. <a> "Ask about this bike: Cube Attain Race Disc (2" href=/ai-version/contact/?bike=cube-attain-race-disc-2025 | indicator: yes (solid 3px rgb(31, 31, 31))
+  12. <a> "Cube Attain Race on cube.eu" href=https://info.cube.eu/product?a=825210&h=en | indicator: yes (solid 3px rgb(31, 31, 31))
+  13. <a> "Ask about this bike: Whyte Women’s Ridgeway" href=/ai-version/contact/?bike=whyte-womens-ridgeway | indicator: yes (solid 3px rgb(31, 31, 31))
+  14. <a> "Ask about this bike: Trek Superfly 5 (2025)" href=/ai-version/contact/?bike=trek-superfly-5-2025 | indicator: yes (solid 3px rgb(31, 31, 31))
+  15. <a> "Ask about this bike: Trek Superfly 20" href=/ai-version/contact/?bike=trek-superfly-20 | indicator: yes (solid 3px rgb(31, 31, 31))
+  16. <a> "Trek Superfly 20 on trekbikes.com" href=https://www.trekbikes.com/gb/en_GB/bikes/mountain-bikes/kids-mountain-bikes/superfly-20/p/17163/ | indicator: yes (solid 3px rgb(31, 31, 31))
+  17. <a> "01999721 724 522" href=tel:+441999721724522 | indicator: yes (solid 3px rgb(255, 255, 255))
+  18. <a> "hello@highlandwheelhouse.co.uk" href=mailto:hello@highlandwheelhouse.co.uk | indicator: yes (solid 3px rgb(255, 255, 255))
+  19. <a> "Home" href=/ai-version/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  20. <a> "Bikes" href=/ai-version/bikes/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  21. <a> "Bike hire" href=/ai-version/bike-hire/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  22. <a> "Servicing" href=/ai-version/servicing/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  23. <a> "Trails" href=/ai-version/trails/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  24. <a> "Contact" href=/ai-version/contact/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  25. <a> "Privacy policy" href=/ai-version/privacy-policy/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  26. <input> "" | indicator: yes (solid 3px rgb(255, 255, 255))
+  27. <input> "Y" | indicator: yes (solid 3px rgb(255, 255, 255))
+  28. <a> "privacy policy" href=/ai-version/privacy-policy/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  29. <button> "Sign up (opens Mailchimp in a new tab)" | indicator: yes (solid 3px rgb(255, 255, 255))
+  30. <a> "Privacy policy" href=/ai-version/privacy-policy/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  31. <a> "Call" href=tel:+441999721724522 | indicator: yes (solid 3px rgb(255, 255, 255))
+  32. <a> "Directions" href=https://www.openstreetmap.org/directions?route=%3B56.8522%2C-4.9988 | indicator: yes (solid 3px rgb(255, 255, 255))
+  33. <a> "Book" href=/ai-version/bike-hire/#booking | indicator: yes (solid 3px rgb(31, 31, 31))
+  34. (focus left the page / body)

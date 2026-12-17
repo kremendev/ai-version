@@ -1,0 +1,76 @@
+
+# Audit of https://kremendev.github.io/ai-version/ (desktop 1366x900)
+
+## axe-core 4.14.1: 0 violated rules, 0 need manual review, 48 passed
+
+## Structure
+Landmarks: {"header":1,"nav":3,"main":1,"footer":1}; skip link: true
+Headings:
+  H1 Ride the Highlands from our door
+  H2 Everything you need for a day on the trails
+  H3 Bike hire
+  H3 Servicing
+  H3 Trails
+  H3 Bikes on offer
+  H2 Bikes on offer
+  H3 Cannondale Synapse Disc Tiagra (2024)
+  H3 Cube Attain Race Disc (2025)
+  H3 Trek Superfly 5 (2025)
+  H2 How hire works
+  H3 Send a booking request
+  H3 Bring ID and a credit card
+  H3 Ride, and be back by 5pm
+  H2 Brands we stock
+  H3 Bikes
+  H3 Clothing and kit
+  H2 Find the shop
+  H2 Visit us
+  H2 Opening hours
+  H2 Pages
+  H2 Newsletter
+Images: 11 total, 10 lazy; missing width/height: 0 []
+Links with href="#": 0 []
+Targets under 24x24 px: 5
+    152x20 (inline text link, exempt) <a href="tel:+441999721724522">01999721 724 522</a>
+    259x20 (inline text link, exempt) <a href="mailto:hello@highlandwheelhouse.co.uk">hello@highlandwheelhouse.co.uk</a>
+    22x22 <input id="newsletter-consent" type="checkbox" required="" name="gdpr[YOUR_GDPR_ID]" value
+    107x20 (inline text link, exempt) <a href="/ai-version/privacy-policy/">privacy policy</a>
+    96x17 (inline text link, exempt) <a href="/ai-version/privacy-policy/">Privacy policy</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok
+
+## Keyboard: Tab order (focus indicator = outline or box-shadow while focused)
+   1. <a> "Skip to main content" href=#main | indicator: yes (solid 3px rgb(212, 132, 36))
+   2. <a> "" href=/ai-version/ | indicator: yes (solid 3px rgb(31, 31, 31))
+   3. <a> "Bikes" href=/ai-version/bikes/ | indicator: yes (solid 3px rgb(31, 31, 31))
+   4. <a> "Bike hire" href=/ai-version/bike-hire/ | indicator: yes (solid 3px rgb(31, 31, 31))
+   5. <a> "Servicing" href=/ai-version/servicing/ | indicator: yes (solid 3px rgb(31, 31, 31))
+   6. <a> "Trails" href=/ai-version/trails/ | indicator: yes (solid 3px rgb(31, 31, 31))
+   7. <a> "Contact" href=/ai-version/contact/ | indicator: yes (solid 3px rgb(31, 31, 31))
+   8. <a> "Book a bike" href=/ai-version/bike-hire/#booking | indicator: yes (solid 3px rgb(31, 31, 31))
+   9. <a> "Book a hire bike" href=/ai-version/bike-hire/#booking | indicator: yes (solid 3px rgb(31, 31, 31))
+  10. <a> "Explore the trails" href=/ai-version/trails/ | indicator: yes (solid 3px rgb(31, 31, 31))
+  11. <a> "Bike hire" href=/ai-version/bike-hire/ | indicator: NO (none 3px rgb(31, 31, 31))
+  12. <a> "Servicing" href=/ai-version/servicing/ | indicator: NO (none 3px rgb(31, 31, 31))
+  13. <a> "Trails" href=/ai-version/trails/ | indicator: NO (none 3px rgb(31, 31, 31))
+  14. <a> "Bikes on offer" href=/ai-version/bikes/ | indicator: NO (none 3px rgb(31, 31, 31))
+  15. <a> "See all 6 bikes" href=/ai-version/bikes/ | indicator: yes (solid 3px rgb(31, 31, 31))
+  16. <a> "Ask about this bike: Cannondale Synapse Disc " href=/ai-version/contact/?bike=cannondale-synapse-disc-tiagra | indicator: yes (solid 3px rgb(31, 31, 31))
+  17. <a> "Ask about this bike: Cube Attain Race Disc (2" href=/ai-version/contact/?bike=cube-attain-race-disc-2025 | indicator: yes (solid 3px rgb(31, 31, 31))
+  18. <a> "Ask about this bike: Trek Superfly 5 (2025)" href=/ai-version/contact/?bike=trek-superfly-5-2025 | indicator: yes (solid 3px rgb(31, 31, 31))
+  19. <a> "See hire prices" href=/ai-version/bike-hire/ | indicator: yes (solid 3px rgb(31, 31, 31))
+  20. <a> "Map and contact details" href=/ai-version/contact/ | indicator: yes (solid 3px rgb(31, 31, 31))
+  21. <a> "01999721 724 522" href=tel:+441999721724522 | indicator: yes (solid 3px rgb(255, 255, 255))
+  22. <a> "hello@highlandwheelhouse.co.uk" href=mailto:hello@highlandwheelhouse.co.uk | indicator: yes (solid 3px rgb(255, 255, 255))
+  23. <a> "Home" href=/ai-version/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  24. <a> "Bikes" href=/ai-version/bikes/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  25. <a> "Bike hire" href=/ai-version/bike-hire/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  26. <a> "Servicing" href=/ai-version/servicing/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  27. <a> "Trails" href=/ai-version/trails/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  28. <a> "Contact" href=/ai-version/contact/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  29. <a> "Privacy policy" href=/ai-version/privacy-policy/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  30. <input> "" | indicator: yes (solid 3px rgb(255, 255, 255))
+  31. <input> "Y" | indicator: yes (solid 3px rgb(255, 255, 255))
+  32. <a> "privacy policy" href=/ai-version/privacy-policy/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  33. <button> "Sign up (opens Mailchimp in a new tab)" | indicator: yes (solid 3px rgb(255, 255, 255))
+  34. <a> "Privacy policy" href=/ai-version/privacy-policy/ | indicator: yes (solid 3px rgb(255, 255, 255))
+  35. (focus left the page / body)

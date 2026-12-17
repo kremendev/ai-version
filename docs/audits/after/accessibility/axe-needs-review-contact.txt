@@ -1,0 +1,3 @@
+color-contrast | a[href$="leafletjs.com"] | Axe encountered an error; test the page for this type of problem manually | <a href="https://leafletjs.com">Leaflet</a>
+label-content-name-mismatch | .leaflet-control-zoom-in | Unable to determine if the visible text is part of the accessible name | <a class="leaflet-control-zoom-in" href="#" title="Zoom in" role="button" aria-label="Zoom
+label-content-name-mismatch | .leaflet-control-zoom-out | Unable to determine if the visible text is part of the accessible name | <a class="leaflet-control-zoom-out" href="#" title="Zoom out" role="button" aria-label="Zo

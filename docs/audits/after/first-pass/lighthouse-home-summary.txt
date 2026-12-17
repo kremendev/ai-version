@@ -1,0 +1,108 @@
+
+=== home-mobile-run1.report.json  (mobile, LH 13.9.0, 2026-12-17T11:55:05.639Z)
+Perf 99 | A11y 100 | BP 100 | SEO 100
+  first-contentful-paint: 1.0 s (score 1)
+  largest-contentful-paint: 2.1 s (score 0.96)
+  total-blocking-time: 20 ms (score 1)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 1.5 s (score 1)
+  Below 0.9: 
+    unused-javascript — Est savings of 21 KiB (score 0.5)
+    cache-insight — Est savings of 535 KiB (score 0)
+    image-delivery-insight — Est savings of 102 KiB (score 0)
+    legacy-javascript-insight — Est savings of 14 KiB (score 0.5)
+    network-dependency-tree-insight (score 0)
+    render-blocking-insight — Est savings of 100 ms (score 0)
+  Insights flagged: 
+    cache-insight — Est savings of 535 KiB
+    image-delivery-insight — Est savings of 102 KiB
+    legacy-javascript-insight — Est savings of 14 KiB
+    network-dependency-tree-insight
+    render-blocking-insight — Est savings of 100 ms
+
+=== home-mobile-run2.report.json  (mobile, LH 13.9.0, 2026-12-17T11:55:15.202Z)
+Perf 100 | A11y 100 | BP 100 | SEO 100
+  first-contentful-paint: 1.0 s (score 1)
+  largest-contentful-paint: 1.7 s (score 0.99)
+  total-blocking-time: 20 ms (score 1)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 1.6 s (score 1)
+  Below 0.9: 
+    unused-javascript — Est savings of 21 KiB (score 0.5)
+    cache-insight — Est savings of 535 KiB (score 0)
+    image-delivery-insight — Est savings of 102 KiB (score 0)
+    legacy-javascript-insight — Est savings of 14 KiB (score 0.5)
+    network-dependency-tree-insight (score 0)
+    render-blocking-insight — Est savings of 90 ms (score 0)
+  Insights flagged: 
+    cache-insight — Est savings of 535 KiB
+    image-delivery-insight — Est savings of 102 KiB
+    legacy-javascript-insight — Est savings of 14 KiB
+    network-dependency-tree-insight
+    render-blocking-insight — Est savings of 90 ms
+
+=== home-mobile-run3.report.json  (mobile, LH 13.9.0, 2026-12-17T11:55:24.864Z)
+Perf 99 | A11y 100 | BP 100 | SEO 100
+  first-contentful-paint: 0.9 s (score 1)
+  largest-contentful-paint: 2.0 s (score 0.97)
+  total-blocking-time: 20 ms (score 1)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 1.2 s (score 1)
+  Below 0.9: 
+    unused-javascript — Est savings of 21 KiB (score 0.5)
+    cache-insight — Est savings of 535 KiB (score 0)
+    image-delivery-insight — Est savings of 102 KiB (score 0)
+    legacy-javascript-insight — Est savings of 14 KiB (score 0.5)
+    network-dependency-tree-insight (score 0)
+    render-blocking-insight — Est savings of 80 ms (score 0)
+  Insights flagged: 
+    cache-insight — Est savings of 535 KiB
+    image-delivery-insight — Est savings of 102 KiB
+    legacy-javascript-insight — Est savings of 14 KiB
+    network-dependency-tree-insight
+    render-blocking-insight — Est savings of 80 ms
+
+=== home-desktop.report.json  (desktop, LH 13.9.0, 2026-12-17T11:55:32.853Z)
+Perf 100 | A11y 100 | BP 100 | SEO 100
+  first-contentful-paint: 0.2 s (score 1)
+  largest-contentful-paint: 0.8 s (score 0.98)
+  total-blocking-time: 0 ms (score 1)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 0.5 s (score 1)
+  Below 0.9: 
+    cache-insight — Est savings of 1,095 KiB (score 0)
+    image-delivery-insight — Est savings of 661 KiB (score 0)
+    legacy-javascript-insight — Est savings of 14 KiB (score 0.5)
+    network-dependency-tree-insight (score 0)
+    render-blocking-insight (score 0.5)
+  Insights flagged: 
+    cache-insight — Est savings of 1,095 KiB
+    image-delivery-insight — Est savings of 661 KiB
+    legacy-javascript-insight — Est savings of 14 KiB
+    network-dependency-tree-insight
+    render-blocking-insight
+
+=== home-mobile-applied.report.json  (mobile, LH 13.9.0, 2026-12-17T11:55:41.479Z)
+Perf 80 | A11y 100 | BP 100 | SEO 100
+  first-contentful-paint: 2.3 s (score 0.75)
+  largest-contentful-paint: 4.6 s (score 0.34)
+  total-blocking-time: 90 ms (score 0.99)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 3.1 s (score 0.93)
+  Below 0.9: 
+    first-contentful-paint — 2.3 s (score 0.75)
+    largest-contentful-paint — 4.6 s (score 0.34)
+    interactive — 4.4 s (score 0.83)
+    cache-insight — Est savings of 495 KiB (score 0)
+    image-delivery-insight — Est savings of 82 KiB (score 0)
+    lcp-breakdown-insight (score 0)
+    legacy-javascript-insight — Est savings of 14 KiB (score 0.5)
+    network-dependency-tree-insight (score 0)
+    render-blocking-insight — Est savings of 140 ms (score 0)
+  Insights flagged: 
+    cache-insight — Est savings of 495 KiB
+    image-delivery-insight — Est savings of 82 KiB
+    lcp-breakdown-insight
+    legacy-javascript-insight — Est savings of 14 KiB
+    network-dependency-tree-insight
+    render-blocking-insight — Est savings of 140 ms

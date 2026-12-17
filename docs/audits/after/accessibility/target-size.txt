@@ -1,0 +1,40 @@
+== 1366px /: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 1366px /bikes/: 4 undersized non-inline targets
+   171x22 ok (spacing exception) | <a class="small" href="https://info.cube.eu/product?a=223140&amp;pt=1&
+   196x22 ok (spacing exception) | <a class="small" href="https://info.cube.eu/product?a=825210&amp;h=en"
+   232x22 ok (spacing exception) | <a class="small" href="https://www.trekbikes.com/gb/en_GB/bikes/mounta
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 1366px /bike-hire/: 4 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="booking-duration-half-day" type="radio" required="" name="d
+   22x22 ok (spacing exception) | <input id="booking-duration-full-day" type="radio" required="" name="d
+   22x22 ok (spacing exception) | <input id="booking-rules" type="checkbox" required="" aria-describedby
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 1366px /servicing/: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 1366px /trails/: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 1366px /contact/: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 1366px /privacy-policy/: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 375px /: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 375px /bikes/: 4 undersized non-inline targets
+   171x22 ok (spacing exception) | <a class="small" href="https://info.cube.eu/product?a=223140&amp;pt=1&
+   196x22 ok (spacing exception) | <a class="small" href="https://info.cube.eu/product?a=825210&amp;h=en"
+   232x22 ok (spacing exception) | <a class="small" href="https://www.trekbikes.com/gb/en_GB/bikes/mounta
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 375px /bike-hire/: 4 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="booking-duration-half-day" type="radio" required="" name="d
+   22x22 ok (spacing exception) | <input id="booking-duration-full-day" type="radio" required="" name="d
+   22x22 ok (spacing exception) | <input id="booking-rules" type="checkbox" required="" aria-describedby
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 375px /servicing/: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 375px /trails/: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 375px /contact/: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[
+== 375px /privacy-policy/: 1 undersized non-inline targets
+   22x22 ok (spacing exception) | <input id="newsletter-consent" type="checkbox" required="" name="gdpr[

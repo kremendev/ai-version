@@ -1,0 +1,2 @@
+color-contrast | ._0hcslW_footnote | Element's background color could not be determined because it is overlapped by another element | <p class="_0hcslW_footnote">We only use your details to manage your booking. See our<!-- -
+color-contrast | ._0hcslW_footnote > a[href$="privacy-policy/"] | Element's background color could not be determined because it is overlapped by another element | <a href="/ai-version/privacy-policy/">privacy policy</a>

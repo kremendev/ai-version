@@ -4,6 +4,7 @@
 **Site checked:** <https://kremendev.github.io/highland-wheelhouse/index.html> (repo `kremendev/highland-wheelhouse`, branch `main`, commit `465a05b`)
 **Date of checks:** 17 December 2026
 **Checked with AI:** Claude Code (Claude Opus 5.5), with every measurement run by real tools; nothing below is based on opinion alone.
+**After:** the results for the new version (`kremendev/ai-version`) are in [Phase 4](#phase-4-results-for-the-new-version) at the end, with a before-and-after table.
 
 ---
 
@@ -351,3 +352,186 @@ The site has no tracking at all today (no scripts, no cookies). That is good for
 - `screenshot-desktop-top.png`, `screenshot-phone-top.png`, `new-bikes-tile-phone.png`, `nested-404-broken.png`
 
 The scripts used for the keyboard test and the summaries are in `docs/audits/scripts/`.
+
+---
+
+## Phase 4: results for the new version
+
+**Site checked:** <https://kremendev.github.io/ai-version/> (repo `kremendev/ai-version`, branch `main`, commit `a6ed04d`)
+**Date of checks:** 17 December 2026
+**How:** the same tools as Phase 1, run against the live GitHub Pages site, plus the W3C checker on every page and four new scripts (focus rings, target size, functional tests, and the reasons behind axe's "needs review" results).
+
+### Build checks
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Lint | `npm run lint` (ESLint 9.39, `eslint-config-next` 16.5.3) | 0 errors, 0 warnings |
+| Types | `npm run typecheck` (TypeScript 6.0, `strict` and `noUncheckedIndexedAccess`) | 0 errors |
+| Build | `npm run build` (Next.js 16.5.3, static export) | 10 routes, all static: 7 pages, the 404 page, `sitemap.xml` and `icon.svg` |
+| Dependencies | `npm audit` | 0 vulnerabilities |
+| CI | GitHub Actions run `50055793980` on Ubuntu | lint, build and type-check pass; deployed to GitHub Pages |
+
+### How the checks were done
+
+| Check | Tool and version | What was run | Evidence (in `docs/audits/after/`) |
+| --- | --- | --- | --- |
+| Performance, SEO, best practice | Lighthouse 13.9.0 CLI, Chrome (headless) | Home: 3 mobile runs, 1 desktop run, 1 mobile run with applied throttling (the same set as before). The other 6 pages: 1 mobile and 1 desktop run each | `lighthouse/` (`summary.txt` lists every score) |
+| Accessibility, automated | pa11y 10.0.0 with axe-core and HTML_CodeSniffer, WCAG 2 AA | all 8 pages, including the 404 page | `accessibility/pa11y-*.json` |
+| Accessibility after images load, keyboard, reflow | axe-core 4.14.1 through Puppeteer, plus the Phase 1 tab-order script | 8 pages × desktop (1366 × 900) and phone (375 × 812) | `accessibility/axe-keyboard-*.txt` |
+| Reasons behind "needs review" | `axe-review.mjs` | 8 pages | `accessibility/axe-needs-review-*.txt` |
+| Focus rings (new) | `focus-clip.mjs`: tabs through each page and checks that a ring is drawn (on the element or a parent) and that no parent with `overflow` cuts it off | 8 pages, desktop and phone | `accessibility/focus-rings-*.txt` |
+| Target size (new) | `targets.mjs`: every control under 24 × 24 px must pass the WCAG 2.2 spacing exception (2.5.8) | 7 pages, desktop and phone | `accessibility/target-size.txt` |
+| HTML validity | W3C Nu HTML Checker (online) | all 8 pages as served | `accessibility/w3c-*.json` |
+| Functional | `functional.mjs`: 26 checks covering pages, the phone menu and action bar, bike filters, all three forms, the gallery dialog, the map, cookies and failed requests | live site | `accessibility/functional-live.txt` |
+| Contrast | WCAG formula on the colour tokens in `src/app/globals.css` | every text and background pair in the design | table below |
+
+Lighthouse can't score the 404 page: it stops on any page that answers with HTTP 404 (`ERRORED_DOCUMENT_REQUEST`). That page is covered by pa11y, axe, the keyboard script, the W3C checker and the functional tests instead.
+
+### Headline numbers: before and after (home page)
+
+| Measurement | Before: mobile median | **After: mobile median** | Before: desktop | **After: desktop** | Before: applied throttling | **After: applied throttling** |
+| --- | --- | --- | --- | --- | --- | --- |
+| Performance score | 100 | **99** (runs: 100, 99, 99) | 100 | **100** | 68 | **81** |
+| LCP | 1.7 s | **1.7 s** (runs: 1.7, 1.7, 2.0) | 0.6 s | **0.7 s** | 7.4 s | **4.6 s** |
+| FCP | 1.2 s | **1.0 s** | 0.3 s | **0.3 s** | 2.7 s | **2.2 s** |
+| TBT | 0 ms | **20 ms** | 0 ms | **0 ms** | 10 ms | **60 ms** |
+| CLS | 0 | **0** | 0.015 | **0** | 0.019 | **0** |
+| Accessibility / Best practice / SEO | 100 / 100 / 100 | **100 / 100 / 100** | 100 / 100 / 100 | **100 / 100 / 100** | n/a | **100 / 100 / 100** |
+| Page weight | 1,254 KiB, 52 requests | **610 KiB, 37 requests** | 1,470 KiB, 52 requests | **849 KiB, 51 requests** | | 567 KiB, 36 requests |
+| of which images | 1,133 KiB | **348 KiB** | 1,349 KiB | **567 KiB** | 1,133 KiB (18 images) | 305 KiB (7 images) |
+| of which JavaScript | 23 KiB | **149 KiB** | 23 KiB | **157 KiB** | | |
+| pa11y issues, home / 404 | 31 / 10 | **0 / 0** | | | | |
+| W3C errors, home / 404 | 0 / 0 | **0 / 0 (and 0 on the other 6 pages)** | | | | |
+
+With simulated throttling the home page was already at the top of the scale, so the mobile score and LCP barely move: 100 to 99 and 1.7 s to 1.7 s are within the spread between runs (run 3 alone gave 2.0 s). The real differences show in the page weight and in the run with applied throttling.
+
+**What changed and why**
+- **Images fell from 1,133 KiB to 348 KiB on a phone.** Every photo below the first screen is lazy-loaded (9 of the 11 images on the home page; the hero photo and the logo load first), the big photos have a phone crop, and large desktop photos have a smaller width with a `sizes` hint, so a laptop no longer downloads a 1379 px photo to show it at 594 px.
+- **On a slow connection LCP fell from 7.4 s to 4.6 s.** The hero photo now has `fetchpriority="high"`, and 7 photos (305 KiB) load at the start instead of 18 (1,133 KiB). What's left: time to first byte 921 ms, load delay 66 ms, load duration 3,563 ms, render delay 38 ms. Most of that is the 109 KiB phone hero sharing a slow line with 149 KiB of JavaScript, 79 KiB of fonts and the photos near the top of the page.
+- **The cost is JavaScript: 23 KiB before, 149 KiB now.** That's the React and Next.js runtime that every page loads. Total blocking time went from 0 to 20 ms on mobile, still far under the 200 ms "good" line. The old site's plain JavaScript was lighter; in exchange the new site has typed data, reusable components and a page for each task.
+
+### Every page (final run)
+
+| Page | Mobile: Perf / A11y / BP / SEO | Mobile LCP | Mobile weight | Desktop: Perf / A11y / BP / SEO | Desktop LCP | Desktop weight |
+| --- | --- | --- | --- | --- | --- | --- |
+| Home (median of 3 mobile runs) | 99 / 100 / 100 / 100 | 1.7 s | 610 KiB | 100 / 100 / 100 / 100 | 0.7 s | 849 KiB |
+| Bikes | 100 / 100 / 100 / 100 | 1.0 s | 412 KiB | 100 / 100 / 100 / 100 | 0.5 s | 425 KiB |
+| Bike hire | 100 / 100 / 100 / 100 | 0.9 s | 329 KiB | 100 / 100 / 100 / 100 | 0.6 s | 445 KiB |
+| Servicing | 100 / 100 / 100 / 100 | 0.9 s | 283 KiB | 100 / 100 / 100 / 100 | 0.3 s | 306 KiB |
+| Trails | 100 / 100 / 100 / 100 | 0.9 s | 561 KiB | 100 / 100 / 100 / 100 | 0.3 s | 754 KiB |
+| Contact | 100 / 100 / 100 / 100 | 0.9 s | 279 KiB | 100 / 100 / 100 / 100 | 0.3 s | 531 KiB |
+| Privacy policy | 100 / 100 / 100 / 100 | 0.9 s | 272 KiB | 100 / 100 / 100 / 100 | 0.3 s | 289 KiB |
+| 404 | not scored (Lighthouse stops on HTTP 404) | | | | | |
+
+CLS is 0 on every page, mobile and desktop. Desktop weights are higher because desktop gets wider photos and the map loads more tiles on Contact.
+
+### Accessibility and validity, every page (final run)
+
+| Page | pa11y issues | axe violations (desktop / phone) | axe "needs review" (desktop / phone) | Tab stops (desktop / phone) | Reflow at 320 px | W3C errors / warnings |
+| --- | --- | --- | --- | --- | --- | --- |
+| Home | 0 | 0 / 0 | 0 / 0 | 34 / 32 | no sideways scroll | 0 / 0 |
+| Bikes | 0 | 0 / 0 | 0 / 0 | 35 / 33 | no sideways scroll | 0 / 0 |
+| Bike hire | 0 | 0 / 0 | 0 / 0 | 36 / 34 | no sideways scroll | 0 / 0 |
+| Servicing | 0 | 0 / 0 | 0 / 0 | 25 / 23 | no sideways scroll | 0 / 0 |
+| Trails | 0 | 0 / 0 | 0 / 0 | 28 / 26 | no sideways scroll | 0 / 0 |
+| Contact | 1 (item 1 below) | 0 / 0 | 2 / 2 (items 1 and 2 below) | 38 / 31 | no sideways scroll | 0 / 0 |
+| Privacy policy | 0 | 0 / 0 | 0 / 0 | 24 / 22 | no sideways scroll | 0 / 0 |
+| 404 | 0 | 0 / 0 | 0 / 0 | 28 / 26 | no sideways scroll | 0 / 0 |
+
+The W3C checker only adds "info" notes about the slash at the end of void elements (`<img ... />`). That is how React writes HTML, and it does no harm: the same kind of note the old site got from Prettier's style.
+
+- **Focus rings:** on all 8 pages, desktop and phone, every tab stop has a ring and nothing cuts it off (`focus-rings-*.txt`).
+- **Target size:** 26 controls are under 24 × 24 px across desktop and phone: the 22 px radio buttons and checkboxes, and the 22 px tall spec source links on Bikes. All 26 pass by the spacing exception; 0 fail.
+- **Functional tests:** 25 of 26 pass. The one "fail" is a console message caused by the test itself: it opens `/ai-version/does-not-exist/deeper/` on purpose to check the nested 404 page, and the browser logs that 404. There are no other console errors and no failed requests.
+
+### What the first pass found, and the fixes
+
+The first pass ran on commit `ee88100`, the end of Phase 3. Its results are in `docs/audits/after/first-pass/`. Everything below was fixed, deployed and checked again.
+
+| # | Found by | Problem | Fix | Commit |
+| --- | --- | --- | --- | --- |
+| 1 | HTML_CodeSniffer (pa11y), Bike hire | Duplicate `id="booking"`: the section and the form both used it | Every form's id is now `<name>-form`; the `#booking` links still land on the section | `5a5c83e` |
+| 2 | HTML_CodeSniffer (pa11y), Bikes | The bike filters were a `form` with no submit button | The filters apply at once, so they are now a labelled group (`role="group"`), not a form | `5a5c83e` |
+| 3 | axe (pa11y), Bike hire and Contact | axe couldn't measure the selects' contrast because of a CSS gradient arrow | The browser's own select arrow | `5a5c83e` |
+| 4 | axe (pa11y), Contact | The map label sat on the map tiles, so its contrast depended on the map | A legend under the map (`figcaption`) with the same marker colours | `5a5c83e` |
+| 5 | axe (pa11y), Contact | The map credit box was see-through and its Leaflet link held an SVG flag | A solid white box, text-only credit, brand-green links (8.14:1) | `5a5c83e` |
+| 6 | Lighthouse `image-delivery-insight`, desktop | Desktop photos were up to 2.3 times wider than shown (661 KiB could be saved) | Smaller widths (720, 480, 400, 200 px) with `sizes`; desktop home weight 1,228 → 849 KiB | `5a5c83e` |
+| 7 | Screenshot of keyboard focus | The four home tiles showed **no** focus ring: the tile's `overflow: hidden` cut off the ring drawn on the link | The tile draws the ring with `:has(:focus-visible)`; browsers without `:has()` keep the ring on the link | `158f00e` |
+| 8 | `focus-clip.mjs` | The ring on the map's credit links was cut off by the rounded map edge | Credit box moved 0.5rem in from the edge | `158f00e` |
+| 9 | Tab order in the keyboard script | Newsletter: "Sign up" came before the consent checkbox, so keyboard and screen reader users reached the button first | Button moved after the checkbox | `158f00e` |
+| 10 | W3C checker, every page | `srcset` width descriptors without `sizes` (photos with no extra widths still got a `602w` descriptor), and phone `source` elements without descriptors next to an `img` that had them | Plain file URLs when a photo has one size; width descriptors and `sizes` on every source when it has several. The same files load at the same sizes (checked on phone and desktop) | `73200b9` |
+| 11 | W3C checker, Contact and Bike hire | `required` on selects whose first option is a real choice (HTML only allows it with an empty first option) | `required` removed: a topic and a bike are always chosen | `73200b9` |
+| 12 | Image count in the audit script ("11 total, 10 lazy") | Fix 6 had dropped `priority` from the header logo, which also made it lazy-loaded although it's on screen when every page opens | `priority` back on the logo | `a6ed04d` |
+
+Fixes 7, 8, 9 and 11 were problems left from Phase 3 that Lighthouse and axe missed: both gave those pages 100 and 0 violations. A screenshot, the new focus-ring script, the tab order and the W3C checker found them. Fixes 10 and 12 were mistakes I made in fix 6, and the next run caught them.
+
+### What automated tools still flag, and why it stays
+
+1. **pa11y: 1 issue on Contact, the "Leaflet" credit link.** axe reports "Axe encountered an error". Run in debug mode, axe throws `blendFunctions[blendMode] is not a function`. Leaflet 1.9.4 sets `mix-blend-mode: plus-lighter` on the map tiles (`leaflet.css:63-65`, a workaround for a Chrome bug, Chromium issue 600120), and axe-core 4.14.1's colour code has no function for that blend mode, so its contrast check crashes on text near the tiles. pa11y counts the crash as an error. Checked by hand: `#2e574b` on a solid white box is 8.14:1 (AA needs 4.5:1). I left the blend mode alone: removing it would bring back the Chrome bug only to quiet a testing tool.
+2. **axe "needs review" on the map zoom buttons** (`label-content-name-mismatch`). The visible labels are the symbols "+" and "−"; the accessible names are "Zoom in" and "Zoom out". WCAG 2.5.3 (Label in Name) is about visible words, and a symbol isn't a text label, so this passes on review.
+3. **axe "needs review" with "overlapped by another element"** in `axe-needs-review-*.txt`. That script finishes with the page scrolled to the bottom, so the sticky header covers some text when axe runs. The full-page scans of the same pages (`axe-keyboard-*.txt`) have 0 "needs review", and every text colour is in the contrast table below.
+4. **"indicator: NO" in the keyboard script** for the four home tiles and the hire date field. The script only reads the outline of the focused element itself. The tiles draw their ring on the tile, and the date field's ring is there after Tab (`accessibility/bike-hire-date-focus-ring.png`, `home-tile-focus-ring.png`). `focus-clip.mjs`, which also checks parents, finds every ring drawn and none cut off.
+
+### Contrast (worked out from the colour tokens)
+
+| Text or element | Colours | Ratio | AA needs |
+| --- | --- | --- | --- |
+| Body text on cream / on white | `#383838` on `#f6f3f0` / `#ffffff` | 10.61:1 / 11.73:1 | 4.5:1 |
+| Muted text (hints, captions) on cream / white / sand | `#5c5852` | 6.39:1 / 7.06:1 / 5.81:1 | 4.5:1 |
+| Links and headings in brand green, on cream / white / sand | `#2e574b` | 7.36:1 / 8.14:1 / 6.69:1 | 4.5:1 |
+| White text on brand green / deep green (footer, dark sections) | `#ffffff` on `#2e574b` / `#1e3a32` | 8.14:1 / 12.31:1 | 4.5:1 |
+| Primary button: dark text on brand orange, and on hover | `#1f1f1f` on `#d48424` / `#e8a75a` | 5.59:1 / 7.93:1 | 4.5:1 |
+| Section label on deep green | `#e8a75a` on `#1e3a32` | 5.92:1 | 4.5:1 |
+| Error text on white / on the error box | `#a4251c` on `#ffffff` / `#fbeceb` | 7.34:1 / 6.40:1 | 4.5:1 |
+| Error text in the footer | `#ffc4bd` on `#1e3a32` | 8.14:1 | 4.5:1 |
+| Spec badges ("to be checked" / "confirmed") | `#1f1f1f` on `#fbe9d3` / `#e6efe9` | 13.89:1 / 14.04:1 | 4.5:1 |
+| Form field borders | `#6e6a64` on `#ffffff` | 5.37:1 | 3:1 |
+| Focus ring on light / dark backgrounds | `#1f1f1f` on cream, white on deep green | 14.91:1 / 12.31:1 | 3:1 |
+| Skip link (shown only when focused) | white on `#1f1f1f`, on the cream header | 16.48:1 | 4.5:1 |
+
+Brand orange on cream is only 2.67:1, so orange is never used for text on light backgrounds; it is a button colour with dark text, and a decoration. The trail grade dots (green 4.05:1, orange 2.95:1 and stone 3.12:1 on white) always have the grade name in text next to them, so colour is never the only way the grade is shown.
+
+### Before and after, area by area
+
+| # | Area | Before (main problems) | Now | Rating now |
+| --- | --- | --- | --- | --- |
+| 1 | Content and data structure | Wrong offer prices, 2 bikes missing; address only near the bottom; fake tables; emoji as icons | Client prices and all 6 bikes from one typed file (functional test "six bikes with client names"); address and hours in every footer and on Contact; real tables with `caption` and `th scope`; one `h1` per page; the 3 SVG icons are `aria-hidden` | Good (3 bikes' specs still to check) |
+| 2 | Layout and design | One page 11 screens tall on a phone | 8 pages, one per task; mobile first; bento home; brand colours and fonts | Good |
+| 3 | Performance | LCP 7.4 s with applied throttling; 1,133 KiB of images on a phone | LCP 4.6 s; 348 KiB of images; every image has `width`/`height` (CLS 0) | Good, fair on slow lines |
+| 4 | Accessibility | No skip link, no focus styles, hire state not announced, errors not linked, faint borders, pa11y 31 + 10 | Skip link; 3 px rings checked on every tab stop; radio buttons in a `fieldset` with the estimate in an `output` that is announced; error summary, `aria-describedby` and `aria-invalid`; borders 5.37:1; pa11y 0 on 7 of 8 pages (1 tool crash) | Good (screen reader test still to do) |
+| 5 | UX | Contact form sent nothing; nav wrapped on phones | Formspree forms with clear messages; phone menu and a Call / Directions / Book bar; "Ask about this bike" fills in the enquiry | Good (forms need connecting) |
+| 6 | Analytics | None | Still none, on purpose: the site sets no cookies (functional test: 0 cookies). The Phase 1 plan stands if the client wants it | Plan only |
+| 7 | Backend | None | Formspree for enquiries and hire requests, Mailchimp for the newsletter, each in one constant | Ready, needs the client's accounts |
+| 8 | New features | None | Hire booking request with a live estimate; bike catalogue with type and price filters; OpenStreetMap map without cookies; trail photo gallery | Done |
+| 9 | Legal | No privacy policy, no newsletter consent | Privacy policy page (UK GDPR draft); separate, unticked consent box with a privacy link; no cookies; no payment forms | Good draft; the client fills in the "to confirm" items |
+| 10 | SEO | One page; no JSON-LD, sitemap or canonical | A title, description, canonical link and Open Graph tags on every page (the 404 page has `noindex` instead of a canonical link); JSON-LD `BikeStore` on Home; `sitemap.xml` | Good |
+| 11 | Code quality | Few comments, no README, mixed naming, global scripts | TypeScript strict; ESLint; a comment on every component and function; README with setup, structure and naming rules; CI runs lint, build and type-check | Good |
+| 12 | Own suggestions | Broken nested 404; "open now" on the visitor's clock | Nested 404 styled (functional test); open status in Europe/London time; "photo coming soon" instead of a different bike | Mostly done (phone number and security headers below) |
+
+`robots.txt` was left out on purpose: on a GitHub project site it would live at `/ai-version/robots.txt`, and crawlers only read it from the root of the domain, so it would do nothing until the site has its own domain.
+
+### Known issues and limits
+
+- **Forms send nothing yet.** The Formspree endpoint and the Mailchimp form URL are placeholders; until they are set, the forms say so and send nothing (functional tests check this).
+- **No screen reader test.** Everything above is automated tools, keyboard tests and screenshots. A 10-minute pass with NVDA (Windows) on Bike hire and Contact is the next check worth doing.
+- **Slow connections.** LCP with applied throttling is 4.6 s. Next steps: re-encode the phone hero (109 KiB) at a lower quality and cut the two fonts (79 KiB) down to the characters used.
+- **JavaScript weight.** 149 KiB, against 23 KiB on the old site (see above).
+- **Cache lifetime.** GitHub Pages sends a 10-minute cache time on every file (Lighthouse `cache-insight`). That needs a different host to fix.
+- **Security headers.** GitHub Pages can't set them, the same as before.
+- **Development-only issues** (README "Known issues"): Next.js 16.5.3 writes broken prefetch files when built on Windows (the live site is built on Linux and is fine); ESLint stays on 9 and TypeScript below 6.1 until `eslint-config-next` supports newer versions.
+- **Client content to confirm.** The phone number has 15 digits; three bikes' specs are marked "Sample specs: to be checked" (README table).
+
+### What this phase showed about checking with AI and automated tools
+
+- **One tool is not enough.** Lighthouse scored accessibility 100 on every page it ran on, all through this phase. Meanwhile pa11y found 11 issues in the first pass, a screenshot showed four home tiles with no focus ring, and only the W3C checker caught the invalid `select` and `srcset` markup.
+- **The tools have bugs too.** axe-core crashes on Leaflet's map tiles, and the keyboard script reported five false "no focus ring" results. Each was checked by hand, with the evidence above, before being kept or dismissed.
+- **The AI made mistakes, and checking caught them.** Fix 6 introduced the problems behind fixes 10 and 12, and the next run found both. The evidence for every result is in `docs/audits/`.
+
+### Evidence files (`docs/audits/after/`)
+
+- `lighthouse/home-mobile-run1..3.report.html|json`, `home-desktop.report.html|json`, `home-mobile-applied-throttling.report.json`: the same set as before
+- `lighthouse/<page>-mobile.report.html`, `<page>-desktop.report.html`: the other six pages; `summary.txt`: every score in one list
+- `accessibility/`: pa11y, axe and keyboard, "needs review" reasons, focus rings, target size, W3C and functional results for the final run, plus three focus-ring screenshots
+- `first-pass/`: the results that led to fixes 1 to 6
+
+The scripts are in `docs/audits/scripts/`. They need Node, Chrome and the packages named at the top of each file.

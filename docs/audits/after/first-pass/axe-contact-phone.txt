@@ -1,0 +1,34 @@
+
+# Audit of https://kremendev.github.io/ai-version/contact/ (mobile 390x844)
+
+## axe-core 4.14.1: 0 violated rules, 2 need manual review, 52 passed
+- (review) color-contrast: Elements must meet minimum color contrast ratio thresholds (8)
+- (review) label-content-name-mismatch: Elements must have their visible text as part of their accessible name (2)
+
+## Structure
+Landmarks: {"header":1,"nav":3,"main":1,"footer":1}; skip link: true
+Headings:
+  H1 Get in touch
+  H2 Contact details and opening hours
+  H3 Phone
+  H3 Email
+  H3 Address
+  H3 Opening hours
+  H2 Map
+  H2 Send us a message
+  H2 Visit us
+  H2 Opening hours
+  H2 Pages
+  H2 Newsletter
+Images: 6 total, 1 lazy; missing width/height: 4 ["https://tile.openstreetmap.org/13/3981/2515.png","https://tile.openstreetmap.org/13/3982/2515.png","https://tile.openstreetmap.org/13/3981/2516.png","https://tile.openstreetmap.org/13/3982/2516.png"]
+Links with href="#": 2 ["+","−"]
+Targets under 24x24 px: 8
+    51x14 (inline text link, exempt) <a href="https://leafletjs.com" title="A JavaScript library for interactive maps"><svg ari
+    85x14 (inline text link, exempt) <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+    96x17 (inline text link, exempt) <a href="/ai-version/privacy-policy/">privacy policy</a>
+    152x20 (inline text link, exempt) <a href="tel:+441999721724522">01999721 724 522</a>
+    259x20 (inline text link, exempt) <a href="mailto:hello@highlandwheelhouse.co.uk">hello@highlandwheelhouse.co.uk</a>
+    22x22 <input id="newsletter-consent" type="checkbox" required="" name="gdpr[YOUR_GDPR_ID]" value
+    107x20 (inline text link, exempt) <a href="/ai-version/privacy-policy/">privacy policy</a>
+    96x17 (inline text link, exempt) <a href="/ai-version/privacy-policy/">Privacy policy</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok

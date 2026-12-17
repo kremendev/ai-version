@@ -1,0 +1,32 @@
+
+# Audit of https://kremendev.github.io/ai-version/trails/ (mobile 390x844)
+
+## axe-core 4.14.1: 0 violated rules, 0 need manual review, 48 passed
+
+## Structure
+Landmarks: {"header":1,"nav":3,"main":1,"footer":1}; skip link: true
+Headings:
+  H1 Trails for every ride
+  H2 Trail grades
+  H3 Green
+  H3 Blue
+  H3 Red
+  H3 Black
+  H3 Free-ride area
+  H3 Fort Invers
+  H2 Every graded trail starts at the shop
+  H2 See the trails
+  H2 Trail photos 1 of 5
+  H2 Visit us
+  H2 Opening hours
+  H2 Pages
+  H2 Newsletter
+Images: 9 total, 7 lazy; missing width/height: 0 []
+Links with href="#": 0 []
+Targets under 24x24 px: 5
+    152x20 (inline text link, exempt) <a href="tel:+441999721724522">01999721 724 522</a>
+    259x20 (inline text link, exempt) <a href="mailto:hello@highlandwheelhouse.co.uk">hello@highlandwheelhouse.co.uk</a>
+    22x22 <input id="newsletter-consent" type="checkbox" required="" name="gdpr[YOUR_GDPR_ID]" value
+    107x20 (inline text link, exempt) <a href="/ai-version/privacy-policy/">privacy policy</a>
+    96x17 (inline text link, exempt) <a href="/ai-version/privacy-policy/">Privacy policy</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok

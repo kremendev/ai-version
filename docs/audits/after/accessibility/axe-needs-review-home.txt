@@ -1,0 +1,1 @@
+color-contrast | .stack > p:nth-child(5) | Element's background color could not be determined because it is overlapped by another element | <p>The Green, Blue, Red and Black trails and the free-ride area all start at the shop, and

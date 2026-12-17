@@ -1,0 +1,9 @@
+/: 32 stops checked
+/bikes/: 33 stops checked
+/bike-hire/: 31 stops checked
+/servicing/: 23 stops checked
+/trails/: 26 stops checked
+/contact/: 31 stops checked
+/privacy-policy/: 22 stops checked
+/missing-page/: 26 stops checked
+All focus rings drawn and not cut off
