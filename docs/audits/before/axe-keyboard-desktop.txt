@@ -1,0 +1,120 @@
+
+# Audit of https://kremendev.github.io/highland-wheelhouse/index.html (desktop 1366x900)
+
+## axe-core 4.14.1: 0 violated rules, 1 need manual review, 42 passed
+- (review) color-contrast: Elements must meet minimum color contrast ratio thresholds (24)
+
+## Structure
+Landmarks: {"header":1,"nav":2,"main":1,"footer":1}; skip link: false
+Headings:
+  H1 Ride Wilderness Forest
+  H2 Everything for a day on the trails
+  H3 Bike hire
+  H3 Servicing
+  H3 New bikes
+  H3 Green to Black trails
+  H3 Free-ride area
+  H3 Kit, clothing and advice
+  H2 This month's offers
+  H3 Whyte Women’s Ridgeway
+  H3 Cannondale Synapse Disc Tiagra (2024)
+  H3 Cube Attain Race Disc (2025)
+  H3 Trek Superfly 5 (2025)
+  H3 Orange Crush (2025)
+  H3 Genesis Croix de Fer 20 (2025)
+  H2 Trails for every ride
+  H2 Hire and servicing prices
+  H3 Plan your hire
+  H4 Bike
+  H4 How long
+  H4 Your price
+  H2 £30
+  H3 Bike hire
+  H3 Servicing
+  H3 Visit the shop
+  H2 Contact us
+Images: 21 total, 0 lazy; missing width/height: 9 ["assets/icons/arrow-up-right.svg","assets/icons/arrow-up-right.svg","assets/images/desktop/offer-whyte-ridgeway-800w.avif","assets/images/desktop/offer-cannondale-synapse-800w.avif","assets/images/desktop/offer-cube-attain-race-800w.avif","assets/images/desktop/offer-trek-superfly-5-800w.avif","assets/images/desktop/offer-orange-crush-800w.avif","assets/images/desktop/offer-genesis-croix-de-fer-800w.avif","assets/images/desktop/trails-forest-descent-1102w.avif"]
+Links with href="#": 10 ["View bike","View bike","View bike","View bike","View bike","View bike","Facebook","Instagram","YouTube","Privacy policy"]
+Targets under 24x24 px: 27
+    46x20 (inline text link, exempt) <a href="#top" aria-current="page">Home</a>
+    42x20 (inline text link, exempt) <a href="#offers">Bikes</a>
+    41x20 (inline text link, exempt) <a href="#trails">Trails</a>
+    109x20 (inline text link, exempt) <a href="#servicing">Bike Servicing</a>
+    68x20 (inline text link, exempt) <a href="#hire">Bike Hire</a>
+    192x23 <a class="hero-link" href="#offers"> See this month’s offers <span aria-hidden="true">→</s
+    143x19 (inline text link, exempt) <a href="tel:+441999721724522">01999721 724 522</a>
+    118x21 (inline text link, exempt) <a class="open-contact" style="color: white" href="#contact"> Ask the team <span aria-hidd
+    74x23 <a class="bike-link" href="#">View bike</a>
+    74x23 <a class="bike-link" href="#">View bike</a>
+    74x23 <a class="bike-link" href="#">View bike</a>
+    74x23 <a class="bike-link" href="#">View bike</a>
+    74x23 <a class="bike-link" href="#">View bike</a>
+    74x23 <a class="bike-link" href="#">View bike</a>
+    119x23 <a class="trail-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link" href="#hire">Hire a bike for it</a>
+    119x23 <a class="trail-link" href="#hire">Hire a bike for it</a>
+    368x21 <a href="tel:+441999721724522">📞 01999721 724 522</a>
+    368x21 <a href="mailto:hello@HighlandWheelhouse.co.uk"> ✉️ hello@HighlandWheelhouse.co.uk </a>
+    39x19 (inline text link, exempt) <a href="#offers">Bikes</a>
+    102x19 (inline text link, exempt) <a href="#servicing">Bike Servicing</a>
+    64x19 (inline text link, exempt) <a href="#hire">Bike Hire</a>
+    58x19 (inline text link, exempt) <a class="open-contact" href="#contact">Contact</a>
+    100x22 <a href="#">Privacy policy</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok
+
+## Keyboard: Tab order (focus indicator = outline or box-shadow while focused)
+   1. <a> "Home" href=#top | indicator: yes (auto 1px rgb(16, 16, 16))
+   2. <a> "Bikes" href=#offers | indicator: yes (auto 1px rgb(16, 16, 16))
+   3. <a> "Trails" href=#trails | indicator: yes (auto 1px rgb(16, 16, 16))
+   4. <a> "Bike Servicing" href=#servicing | indicator: yes (auto 1px rgb(16, 16, 16))
+   5. <a> "Bike Hire" href=#hire | indicator: yes (auto 1px rgb(16, 16, 16))
+   6. <a> "Contact us" href=#contact | indicator: yes (auto 1px rgb(16, 16, 16))
+   7. <a> "Hire a bike" href=#hire | indicator: yes (auto 1px rgb(16, 16, 16))
+   8. <a> "See this month’s offers →" href=#offers | indicator: yes (auto 1px rgb(16, 16, 16))
+   9. <a> "01999721 724 522" href=tel:+441999721724522 | indicator: yes (auto 1px rgb(16, 16, 16))
+  10. <a> "From £18 Bike hire More than 100 bikes: full-" href=#hire | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  11. <a> "Green to Black trails Graded trails and a fre" href=#trails-gallery | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  12. <a> "Ask the team →" href=#contact | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  13. <button> "Next bikes" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  14. <a> "View bike" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  15. <a> "View bike" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  16. <a> "View bike" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  17. <a> "View bike" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  18. <a> "View bike" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  19. <a> "View bike" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  20. <summary> "GreenEasy" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  21. <a> "Hire a bike for it" href=#hire | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  22. <summary> "BlueModerate" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  23. <summary> "RedDifficult" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  24. <summary> "BlackSevere" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  25. <summary> "Free-ride areaAll levels" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  26. <summary> "Fort InversNearby" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  27. <button> "Adult hardtail MTB" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  28. <button> "Adult road bike" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  29. <button> "Junior hardtail" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  30. <button> "4 hours" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  31. <button> "Full day" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  32. <button> "Reserve this bike" | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  33. <a> "📞 01999721 724 522" href=tel:+441999721724522 | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  34. <a> "✉️ hello@HighlandWheelhouse.co.uk" href=mailto:hello@HighlandWheelhouse.co.uk | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  35. <a> "Contact us" href=#contact | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  36. <a> "Get directions" href=https://www.google.com/maps/search/Wilderness+Forest+Fort+Coe | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  37. <a> "Bikes" href=#offers | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  38. <a> "Bike Servicing" href=#servicing | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  39. <a> "Bike Hire" href=#hire | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  40. <a> "Contact" href=#contact | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  41. <a> "" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  42. <a> "" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  43. <a> "" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  44. <a> "hello@HighlandWheelhouse.co.uk" href=mailto:hello@HighlandWheelhouse.co.uk | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  45. <a> "Privacy policy" href=# | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  46. (focus left the page / body)
+
+## Dialog test, opener: .hero-strip a, header .open-contact
+After Enter: dialog open=true, focus inside=true, focused=<button class="slide-arrow contact-close" type="button" aria-label="Close">
+    
+Focus stayed inside the dialog for 15 Tabs: false
+After Escape: dialog open=false, focus returned to opener=true (<a class="button-on-photo open-contact" href="#contact">Contact us</a>)

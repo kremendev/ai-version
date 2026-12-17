@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 580" width="800" height="580" role="img" aria-labelledby="title">
+   <!-- Placeholder for offer bikes that have no photo yet (Cube Kid 240, Trek Superfly 20) -->
+   <title id="title">Photo coming soon</title>
+   <g fill="none" stroke="#989187" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="250" cy="330" r="110" />
+      <circle cx="550" cy="330" r="110" />
+      <path d="M250 330 L340 190 L400 330 L250 330 M340 190 L500 190 M400 330 L500 190 L550 330 M500 190 L490 150 L535 150 M315 175 L365 175 M340 190 L340 175" />
+   </g>
+   <text x="400" y="525" text-anchor="middle" font-family="Poppins, system-ui, sans-serif" font-size="40" font-weight="600" fill="#383838">Photo coming soon</text>
+</svg>

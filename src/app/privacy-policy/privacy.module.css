@@ -1,0 +1,22 @@
+/* Privacy policy: a single readable column of text. */
+
+/* Lines kept to a comfortable reading length, lined up with the page heading */
+.body {
+   display: grid;
+   gap: var(--space-m);
+   padding-bottom: var(--space-2xl);
+}
+
+.body > * {
+   max-width: 46rem;
+}
+
+.body h2 {
+   margin-top: var(--space-l);
+   font-size: clamp(1.4rem, 3vw, 1.75rem);
+}
+
+.body ul {
+   display: grid;
+   gap: var(--space-xs);
+}

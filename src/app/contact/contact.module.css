@@ -1,0 +1,30 @@
+/* Contact page: the four detail cards. */
+
+.cards {
+   display: grid;
+   gap: var(--space-m);
+}
+
+.card {
+   display: grid;
+   gap: var(--space-xs);
+   align-content: start;
+   padding: var(--space-l);
+   border-radius: var(--radius-m);
+   background: var(--color-white);
+   box-shadow: var(--shadow-card);
+}
+
+.big {
+   font-family: var(--font-heading);
+   font-size: 1.15rem;
+   font-weight: 600;
+   overflow-wrap: anywhere;
+}
+
+/* Two columns at most, so the email address fits on one line */
+@media (min-width: 700px) {
+   .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+}

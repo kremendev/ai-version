@@ -1,0 +1,40 @@
+/* OpenStatus: small "Open now" line with a coloured dot. */
+
+.status {
+   display: flex;
+   align-items: center;
+   gap: var(--space-xs);
+   /* Keeps one line of space while the status is worked out */
+   min-height: 1.6em;
+   font-weight: 600;
+   color: var(--color-ink-strong);
+}
+
+.onDark {
+   color: var(--color-white);
+}
+
+.dot {
+   width: 0.65rem;
+   height: 0.65rem;
+   border-radius: 50%;
+   background: var(--color-stone);
+   flex-shrink: 0;
+}
+
+.status[data-state='open'] .dot {
+   background: var(--grade-green);
+   box-shadow: 0 0 0 3px rgb(59 143 62 / 0.25);
+}
+
+.status[data-state='closed'] .dot {
+   background: var(--color-error);
+}
+
+.onDark[data-state='open'] .dot {
+   background: #7ed37f;
+}
+
+.onDark[data-state='closed'] .dot {
+   background: #f19a91;
+}

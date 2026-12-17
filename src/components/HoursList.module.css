@@ -1,0 +1,27 @@
+/* HoursList: day ranges and times, one row each. */
+
+.list {
+   display: grid;
+   gap: var(--space-xs);
+}
+
+.row {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   gap: var(--space-2xs) var(--space-m);
+   padding-bottom: var(--space-xs);
+   border-bottom: 1px solid var(--color-line);
+}
+
+.onDark .row {
+   border-color: rgb(255 255 255 / 0.2);
+}
+
+.row dt {
+   font-weight: 600;
+}
+
+.row dd {
+   font-variant-numeric: tabular-nums;
+}

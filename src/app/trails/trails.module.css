@@ -1,0 +1,16 @@
+/* Trails page: section heading spacing and the trail map figure. */
+
+.heading {
+   margin-bottom: var(--space-l);
+}
+
+.map {
+   display: grid;
+   gap: var(--space-xs);
+}
+
+.map img {
+   width: 100%;
+   border-radius: var(--radius-l);
+   box-shadow: var(--shadow-card);
+}

@@ -1,0 +1,40 @@
+
+# Audit of http://127.0.0.1:4310/privacy.html (desktop 1366x900)
+
+## axe-core 4.14.1: 0 violated rules, 0 need manual review, 33 passed
+
+## Structure
+Landmarks: {"header":1,"nav":1,"main":1,"footer":1}; skip link: false
+Headings:
+  H1 Privacy policy
+  H2 Who we are
+  H2 What we collect and why
+  H2 Who else handles your data
+  H2 How long we keep it
+  H2 Cookies
+  H2 Your rights
+  H2 How to complain
+Images: 1 total, 0 lazy; missing width/height: 0 []
+Links with href="#": 0 []
+Targets under 24x24 px: 8
+    46x20 (inline text link, exempt) <a href="index.html">Home</a>
+    42x20 (inline text link, exempt) <a href="index.html#offers">Bikes</a>
+    41x20 (inline text link, exempt) <a href="index.html#trails">Trails</a>
+    109x20 (inline text link, exempt) <a href="index.html#servicing">Bike Servicing</a>
+    68x20 (inline text link, exempt) <a href="index.html#hire">Bike Hire</a>
+    275x21 (inline text link, exempt) <a href="mailto:hello@highlandwheelhouse.co.uk">hello@highlandwheelhouse.co.uk</a>
+    80x21 (inline text link, exempt) <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>
+    170x22 <a href="index.html">Back to the home page</a>
+Reflow at 320px: scrollWidth 320 vs viewport 320 -> ok
+
+## Keyboard: Tab order (focus indicator = outline or box-shadow while focused)
+   1. <a> "Home" href=index.html | indicator: yes (auto 1px rgb(16, 16, 16))
+   2. <a> "Bikes" href=index.html#offers | indicator: yes (auto 1px rgb(16, 16, 16))
+   3. <a> "Trails" href=index.html#trails | indicator: yes (auto 1px rgb(16, 16, 16))
+   4. <a> "Bike Servicing" href=index.html#servicing | indicator: yes (auto 1px rgb(16, 16, 16))
+   5. <a> "Bike Hire" href=index.html#hire | indicator: yes (auto 1px rgb(16, 16, 16))
+   6. <a> "Contact us" href=index.html#contact | indicator: yes (auto 1px rgb(16, 16, 16))
+   7. <a> "hello@highlandwheelhouse.co.uk" href=mailto:hello@highlandwheelhouse.co.uk | indicator: yes (auto 1px rgb(16, 16, 16))
+   8. <a> "ico.org.uk" href=https://ico.org.uk/make-a-complaint/ | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+   9. <a> "Back to the home page" href=index.html | indicator: yes (auto 1px rgb(16, 16, 16)) | scrolled into view: no
+  10. (focus left the page / body)

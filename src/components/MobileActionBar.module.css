@@ -1,0 +1,57 @@
+/* MobileActionBar: three big buttons fixed to the bottom on phones only. */
+
+.bar {
+   --focus-color: var(--color-white);
+   position: fixed;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   z-index: 40;
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: var(--space-xs);
+   height: var(--action-bar-height);
+   padding: var(--space-xs) var(--space-xs) calc(var(--space-xs) + env(safe-area-inset-bottom));
+   background: var(--color-green-deep);
+   box-shadow: 0 -6px 18px rgb(31 31 31 / 0.15);
+}
+
+.action {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   justify-content: center;
+   gap: 2px;
+   border-radius: var(--radius-s);
+   color: var(--color-white);
+   font-family: var(--font-heading);
+   font-size: 0.85rem;
+   font-weight: 600;
+   text-decoration: none;
+}
+
+.action:hover {
+   color: var(--color-white);
+   background: rgb(255 255 255 / 0.1);
+}
+
+.action:focus-visible {
+   outline-offset: -3px;
+}
+
+.primary {
+   --focus-color: var(--color-ink-strong);
+   background: var(--color-orange);
+   color: var(--color-ink-strong);
+}
+
+.primary:hover {
+   background: var(--color-orange-light);
+   color: var(--color-ink-strong);
+}
+
+@media (min-width: 768px) {
+   .bar {
+      display: none;
+   }
+}

@@ -1,0 +1,44 @@
+/* NewsletterForm: compact form for the dark footer. */
+
+.form {
+   display: grid;
+   gap: var(--space-m);
+}
+
+.field {
+   display: grid;
+   gap: var(--space-2xs);
+}
+
+.label {
+   font-weight: 600;
+}
+
+.inline {
+   display: grid;
+   gap: var(--space-xs);
+}
+
+/* Error text on dark green needs a lighter red to stay readable */
+.form p[id$='-error'] {
+   color: #ffc4bd;
+}
+
+.form input[type='checkbox'] {
+   accent-color: var(--color-orange);
+}
+
+.message {
+   min-height: 1.6em;
+   font-weight: 600;
+}
+
+.message[data-kind='failed'] {
+   color: #ffc4bd;
+}
+
+@media (min-width: 480px) {
+   .inline {
+      grid-template-columns: minmax(0, 1fr) auto;
+   }
+}

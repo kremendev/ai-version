@@ -1,0 +1,25 @@
+/* StandInMap: fixed-height map box (fixed so nothing jumps when it loads). */
+
+.map {
+   height: 360px;
+   border-radius: var(--radius-m);
+   overflow: hidden;
+   background: var(--color-sand);
+   box-shadow: var(--shadow-card);
+   /* Keeps Leaflet's controls under the sticky header and phone action bar */
+   z-index: 0;
+   isolation: isolate;
+}
+
+.map :global(.leaflet-tooltip) {
+   font-family: var(--font-body);
+   font-size: 0.9rem;
+   font-weight: 600;
+   color: var(--color-ink-strong);
+}
+
+@media (min-width: 900px) {
+   .map {
+      height: 440px;
+   }
+}

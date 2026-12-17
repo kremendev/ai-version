@@ -1,0 +1,172 @@
+/* TrailGallery: thumbnail grid and the full-size photo dialog. */
+
+.grid {
+   display: grid;
+   gap: var(--space-m);
+   padding: 0;
+   list-style: none;
+}
+
+.thumb {
+   display: grid;
+   gap: var(--space-xs);
+   height: 100%;
+   padding-bottom: var(--space-s);
+   border-radius: var(--radius-m);
+   background: var(--color-white);
+   box-shadow: var(--shadow-card);
+   overflow: hidden;
+   color: var(--color-ink-strong);
+   text-decoration: none;
+}
+
+.thumb img {
+   width: 100%;
+   aspect-ratio: 3 / 2;
+   object-fit: cover;
+   transition: transform 0.3s ease;
+}
+
+.thumb:hover img {
+   transform: scale(1.03);
+}
+
+.caption {
+   padding-inline: var(--space-m);
+   font-weight: 600;
+}
+
+.thumb:hover .caption {
+   text-decoration: underline;
+}
+
+/* Dialog: full screen on phones, a large centred panel on desktop */
+.dialog {
+   --focus-color: var(--color-white);
+   width: 100%;
+   max-width: 100%;
+   height: 100%;
+   max-height: 100%;
+   margin: 0;
+   padding: 0;
+   border: 0;
+   background: var(--color-ink-strong);
+   color: var(--color-white);
+   overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+   background: rgb(15 15 15 / 0.85);
+}
+
+.panel {
+   display: grid;
+   grid-template-rows: auto 1fr auto;
+   gap: var(--space-m);
+   height: 100%;
+   padding: var(--space-m);
+}
+
+.bar {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: var(--space-m);
+}
+
+.title {
+   font-size: 1.1rem;
+   color: var(--color-white);
+}
+
+.counter {
+   margin-left: var(--space-xs);
+   font-weight: 500;
+   color: #d9d4cd;
+}
+
+.close {
+   min-height: 44px;
+   padding: 0 var(--space-m);
+   border: 2px solid var(--color-white);
+   border-radius: var(--radius-pill);
+   background: transparent;
+   color: var(--color-white);
+   font-family: var(--font-heading);
+   font-weight: 600;
+}
+
+.close:hover {
+   background: var(--color-white);
+   color: var(--color-ink-strong);
+}
+
+.figure {
+   display: grid;
+   grid-template-rows: minmax(0, 1fr) auto;
+   gap: var(--space-s);
+   min-height: 0;
+}
+
+.figure picture {
+   min-height: 0;
+}
+
+.figure img {
+   width: 100%;
+   height: 100%;
+   object-fit: contain;
+}
+
+.figure figcaption {
+   text-align: center;
+}
+
+.nav {
+   display: flex;
+   justify-content: center;
+   gap: var(--space-m);
+}
+
+.nav :global(.button-outline) {
+   color: var(--color-white);
+}
+
+.nav :global(.button-outline):hover {
+   background: var(--color-white);
+   border-color: var(--color-white);
+   color: var(--color-ink-strong);
+}
+
+@media (min-width: 600px) {
+   .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+}
+
+@media (min-width: 1000px) {
+   .grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+   }
+
+   .dialog {
+      width: min(92vw, 1200px);
+      height: min(90vh, 900px);
+      margin: auto;
+      border-radius: var(--radius-l);
+   }
+
+   .panel {
+      padding: var(--space-l);
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .thumb img {
+      transition: none;
+   }
+
+   .thumb:hover img {
+      transform: none;
+   }
+}

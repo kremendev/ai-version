@@ -1,0 +1,272 @@
+/* Home page: hero, bento tiles, offers row, hire steps and brands. */
+
+/* Hero */
+.hero {
+   padding-block: var(--space-l) var(--space-2xl);
+}
+
+.heroGrid {
+   display: grid;
+   gap: var(--space-xl);
+   align-items: center;
+}
+
+.heroText {
+   display: grid;
+   gap: var(--space-m);
+   justify-items: start;
+}
+
+.heroMedia {
+   position: relative;
+}
+
+.heroPhoto img {
+   width: 100%;
+   border-radius: var(--radius-l);
+   object-fit: cover;
+}
+
+/* Price tag on a solid background, so its contrast never depends on the photo */
+.heroTag {
+   position: absolute;
+   left: var(--space-m);
+   bottom: var(--space-m);
+   padding: var(--space-xs) var(--space-m);
+   border-radius: var(--radius-pill);
+   background: var(--color-cream);
+   color: var(--color-ink-strong);
+   font-family: var(--font-heading);
+   box-shadow: var(--shadow-card);
+}
+
+/* Bento grid: text always sits below the photo, never on top of it */
+.bento {
+   display: grid;
+   gap: var(--space-l);
+   padding: 0;
+   list-style: none;
+}
+
+.tile {
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
+   border-radius: var(--radius-m);
+   background: var(--color-white);
+   box-shadow: var(--shadow-card);
+}
+
+.tilePhoto {
+   flex: 1;
+   min-height: 12rem;
+}
+
+.tilePhoto img {
+   width: 100%;
+   height: 100%;
+   /* Same shape on phones and tablets, whatever the photo's own crop */
+   aspect-ratio: 3 / 2;
+   object-fit: cover;
+   transition: transform 0.3s ease;
+}
+
+.tile:hover .tilePhoto img {
+   transform: scale(1.03);
+}
+
+.tileBody {
+   display: grid;
+   gap: var(--space-2xs);
+   padding: var(--space-m) var(--space-l) var(--space-l);
+}
+
+.tileLink {
+   color: var(--color-ink-strong);
+   text-decoration: none;
+}
+
+/* The whole tile is clickable through the heading link */
+.tileLink::after {
+   content: '';
+   position: absolute;
+   inset: 0;
+   border-radius: var(--radius-m);
+}
+
+.tileLink:hover {
+   color: var(--color-green);
+   text-decoration: underline;
+}
+
+.tileLink:focus-visible {
+   outline: none;
+}
+
+.tileLink:focus-visible::after {
+   outline: 3px solid var(--focus-color);
+   outline-offset: 3px;
+}
+
+/* Offers */
+.headRow {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: end;
+   justify-content: space-between;
+   gap: var(--space-m);
+   margin-bottom: var(--space-xl);
+}
+
+.headRow :global(.section-head) {
+   margin-bottom: 0;
+}
+
+.cards {
+   display: grid;
+   gap: var(--space-l);
+   padding: 0;
+   list-style: none;
+}
+
+/* Hire steps */
+.steps {
+   display: grid;
+   gap: var(--space-l);
+   margin-bottom: var(--space-xl);
+   padding: 0;
+   list-style: none;
+   counter-reset: step;
+}
+
+.steps li {
+   display: grid;
+   gap: var(--space-xs);
+   padding: var(--space-l);
+   border-radius: var(--radius-m);
+   background: var(--color-white);
+   box-shadow: var(--shadow-card);
+   counter-increment: step;
+}
+
+.steps li::before {
+   content: counter(step);
+   display: grid;
+   place-items: center;
+   width: 2.5rem;
+   height: 2.5rem;
+   border-radius: 50%;
+   background: var(--color-green);
+   color: var(--color-white);
+   font-family: var(--font-heading);
+   font-weight: 700;
+}
+
+/* Brands */
+.brands {
+   display: grid;
+   gap: var(--space-l);
+}
+
+.brandsTitle {
+   font-size: clamp(1.4rem, 3vw, 1.75rem);
+}
+
+.brandsLabel {
+   margin-bottom: var(--space-xs);
+   font-size: 1rem;
+   color: var(--color-muted);
+}
+
+.brandList {
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--space-xs);
+   padding: 0;
+   list-style: none;
+}
+
+.brandList li {
+   padding: 0.35rem 0.9rem;
+   border: 1px solid var(--color-line);
+   border-radius: var(--radius-pill);
+   background: var(--color-white);
+   font-family: var(--font-heading);
+   font-weight: 600;
+   color: var(--color-ink-strong);
+}
+
+@media (min-width: 700px) {
+   .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+
+   .tileLarge,
+   .tileWide {
+      grid-column: span 2;
+   }
+
+   .cards,
+   .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+}
+
+@media (min-width: 1000px) {
+   .heroGrid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+   }
+
+   .hero {
+      padding-top: var(--space-xl);
+   }
+
+   .bento {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+   }
+
+   /* On desktop the photo fills whatever height the grid row gives it */
+   .tilePhoto img {
+      aspect-ratio: auto;
+   }
+
+   .tileLarge {
+      grid-column: span 2;
+      grid-row: span 2;
+   }
+
+   .tileWide {
+      grid-column: span 3;
+      flex-direction: row;
+   }
+
+   .tileWide .tilePhoto {
+      flex: 0 0 55%;
+   }
+
+   .tileWide .tileBody {
+      align-content: center;
+      padding: var(--space-xl);
+   }
+
+   .cards,
+   .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+   }
+
+   .brands {
+      grid-template-columns: 1fr 1fr 1.4fr;
+      align-items: start;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .tilePhoto img {
+      transition: none;
+   }
+
+   .tile:hover .tilePhoto img {
+      transform: none;
+   }
+}

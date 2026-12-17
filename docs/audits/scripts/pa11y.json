@@ -1,0 +1,10 @@
+{
+  "standard": "WCAG2AA",
+  "runners": ["axe", "htmlcs"],
+  "includeWarnings": false,
+  "timeout": 60000,
+  "chromeLaunchConfig": {
+    "executablePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "args": ["--headless=new"]
+  }
+}

@@ -1,0 +1,65 @@
+# Builds the site and publishes out/ to GitHub Pages on every push to main.
+# Needs Settings → Pages → Source set to "GitHub Actions".
+# Actions are pinned to full commit SHAs (version in the comment) so a
+# moved or hijacked tag can't change what runs here.
+name: Deploy to GitHub Pages
+
+on:
+   push:
+      branches: [main]
+   workflow_dispatch:
+
+# Least privilege: read the code, write only to Pages
+permissions:
+   contents: read
+   pages: write
+   id-token: write
+
+# One deployment at a time; a newer push waits instead of cancelling a live deploy
+concurrency:
+   group: pages
+   cancel-in-progress: false
+
+jobs:
+   build:
+      runs-on: ubuntu-latest
+      env:
+         NEXT_TELEMETRY_DISABLED: 1
+      steps:
+         - name: Check out the code
+           uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+         - name: Set up Node.js
+           uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+           with:
+              node-version: 22
+              cache: npm
+
+         - name: Install exact dependency versions
+           run: npm ci
+
+         - name: Lint
+           run: npm run lint
+
+         - name: Build static site into out/
+           run: npm run build
+
+         - name: Type-check
+           run: npm run typecheck
+
+         # Deploying from Actions skips Jekyll, so the _next folder needs no .nojekyll file
+         - name: Upload the site
+           uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+           with:
+              path: out
+
+   deploy:
+      needs: build
+      runs-on: ubuntu-latest
+      environment:
+         name: github-pages
+         url: ${{ steps.deployment.outputs.page_url }}
+      steps:
+         - name: Publish to GitHub Pages
+           id: deployment
+           uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
